@@ -108,7 +108,7 @@ cat(sprintf(
 cat(sprintf(
 '<div class="kpi-grid">
 <div class="kpi-card">
-<div class="kpi-rotulo">Interrupções no mês</div>
+<div class="kpi-rotulo">Interrupções a cada 100 unidades<sup>4</sup></div>
 <div class="kpi-valor">%s</div>
 %s
 </div>
@@ -128,8 +128,11 @@ cat(sprintf(
 <div class="kpi-variacao neutra">média por unidade atingida (ponderada)</div>
 </div>
 </div>',
-  fmt_n(kpi$numero_interrupcoes),
-  variacao_html(kpi$var_ano_passado, texto = sprintf("vs. %s %d", meses_pt[mes_ref], ano_ref - 1)),
+  # Card trocado em 14/12/2026: era a contagem bruta de interrupções (cada evento
+  # vale 1, de 1 casa a um bairro), que subia enquanto o FEC caía e contradizia a
+  # manchete. Agora é o FEC do mês x 100, mesma métrica da manchete.
+  fmt_pct(kpi$fec_mes_ref * 100),
+  variacao_html(kpi$fec_var_anopassado, texto = sprintf("vs. %s %d", meses_pt[mes_ref], ano_ref - 1)),
   fmt_n(kpi$unidades_atingidas),
   variacao_html(kpi$var_unidades_ano_passado, texto = sprintf("vs. %s %d", meses_pt[mes_ref], ano_ref - 1)),
   fmt_n(kpi$maior_evento_uc), kpi$maior_evento_conjunto,
@@ -143,6 +146,8 @@ cat(sprintf(
 <sup>2</sup> resume o mês em um só número — quanto tempo, em média, cada unidade consumidora ficou sem energia (DEC, o indicador oficial de continuidade da ANEEL), comparado à média histórica do mesmo mês do calendário. 100 é a média histórica; acima de 100 é pior que o normal para a época do ano. Detalhes em [Metodologia](metodologia.qmd#índice-apagão-sp).
 
 <sup>3</sup> é a soma de todas as interrupções do mês, não uma contagem de unidades consumidoras distintas — o microdado da ANEEL não identifica cada unidade individualmente. Uma mesma unidade consumidora que ficou sem energia mais de uma vez no mês é contada uma vez por interrupção sofrida.
+
+<sup>4</sup> é o FEC, indicador oficial de frequência de interrupções da ANEEL, multiplicado por 100: quantas interrupções, em média, cada grupo de 100 unidades consumidoras sofreu no mês. Numa simples contagem de ocorrências, uma falha que atinge uma casa vale o mesmo que uma que atinge um bairro inteiro. O FEC, ao contrário, pesa cada interrupção pelo número de unidades atingidas. Detalhes em [Metodologia](metodologia.qmd#índice-apagão-sp).
 :::
 
 ## Como `r mes_ref_label` se compara à série histórica
