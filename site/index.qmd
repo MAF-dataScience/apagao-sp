@@ -22,7 +22,7 @@ fmt_pct <- function(x) scales::comma(x, big.mark = ".", decimal.mark = ",", accu
 # Data de publicação desta edição — só mês/ano (fixa, não deriva de Sys.Date()),
 # mesmo estilo de mes_ref_label ("julho 2026"). Atualizar manualmente a cada
 # publicação mensal (mesma convenção manual de edicoes.qmd).
-data_publicacao <- "novembro 2026"
+data_publicacao <- "dezembro 2026"
 
 # Verbo da variação no texto da manchete ("subiu 3,2%" / "caiu 3,2%" e
 # "3,2% acima" / "3,2% abaixo"), pra não sair "subiu -4,5%" (14/11/2026).
@@ -69,11 +69,18 @@ cat(sprintf(
 ))
 ```
 
-#### Frequência de apagões segue acima da média em setembro, mas as quedas ficam mais curtas {.manchete}
+#### Apagões recuam em outubro na comparação com 2025, mas a frequência segue acima da média {.manchete}
 
-A frequência de interrupções por unidade consumidora ficou `r acima_abaixo(kpi$fec_mes_var)` da média histórica de setembro e praticamente igual à de setembro de 2025 (`r sprintf("%+.1f", kpi$fec_var_anopassado) |> sub(".", ",", x = _, fixed = TRUE)`%). A duração média `r variou(kpi$dec_var_anopassado)` em relação ao ano passado e ficou `r acima_abaixo(kpi$dec_mes_var)` da média histórica. Em agosto, a cidade teve o pior agosto em frequência de apagões da série, iniciada em 2018 ([edição de agosto](edicao-2026-08.html)).
+```{r}
+#| label: manchete-causas
+#| echo: false
+causa_queda <- causa_aumento_mes[which.min(causa_aumento_mes$delta), ]
+causa_alta  <- causa_aumento_mes[which.max(causa_aumento_mes$delta), ]
+```
 
-Na comparação com setembro de 2025, a maior alta veio de `r tolower(causa_aumento_mes$causa_label[1])`: as unidades consumidoras atingidas por essa causa passaram de `r fmt_n(causa_aumento_mes$passado[1])` para `r fmt_n(causa_aumento_mes$atual[1])`. As altas foram compensadas por quedas em outras causas, e o total ficou estável. (metodologia da comparação em [Metodologia](metodologia.qmd#índice-apagão-sp)).
+A frequência de interrupções por unidade consumidora `r variou(kpi$fec_var_anopassado)` em relação a outubro de 2025, mas ficou `r acima_abaixo(kpi$fec_mes_var)` da média histórica de outubro. Foi o segundo outubro com mais interrupções por unidade consumidora da série, iniciada em 2018, atrás apenas de 2025. A duração média `r variou(kpi$dec_var_anopassado)` em relação ao ano passado e ficou `r acima_abaixo(kpi$dec_mes_var)` da média histórica.
+
+Na comparação com outubro de 2025, a maior queda veio de `r tolower(causa_queda$causa_label)`: as unidades consumidoras atingidas por essa causa passaram de `r fmt_n(causa_queda$passado)` para `r fmt_n(causa_queda$atual)`. A maior alta foi de `r tolower(causa_alta$causa_label)`, de `r fmt_n(causa_alta$passado)` para `r fmt_n(causa_alta$atual)`. (metodologia da comparação em [Metodologia](metodologia.qmd#índice-apagão-sp)).
 
 ```{r}
 #| label: indice-card
