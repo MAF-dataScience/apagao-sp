@@ -29,15 +29,22 @@ data_publicacao <- "dezembro 2026"
 variou <- function(x) sprintf("%s %s%%", ifelse(x >= 0, "subiu", "caiu"), fmt_pct(abs(x)))
 acima_abaixo <- function(x) sprintf("%s%% %s", fmt_pct(abs(x)), ifelse(x >= 0, "acima", "abaixo"))
 
-variacao_html <- function(pct, texto = "vs. mês anterior", invertido = FALSE, colorir = TRUE) {
+# Variação dos cards escrita por extenso, em cinza (14/12/2026, decisão do Marco).
+# Antes era seta ▲/▼ + cor (vermelho = piora, verde = melhora): exigia decodificar
+# símbolo, cor e base de comparação, e o verde soava como elogio ao mês.
+# modo "ano": "9,1% a menos que em outubro de 2025"; modo "media": "8,5% abaixo
+# da média histórica de outubro".
+variacao_html <- function(pct, referencia, modo = c("ano", "media")) {
+  modo <- match.arg(modo)
   if (is.na(pct)) return("<div class='kpi-variacao neutra'>sem comparação</div>")
-  # colorir = FALSE p/ comparações mês a mês (sazonalidade não controlada —
-  # jun vs. mai não é comparável, ruído coloriria como se fosse sinal real).
-  # Comparação com o mesmo mês do ano anterior já controla sazonalidade,
-  # essa sim pode colorir por sinal (pedido de Marco, 25/08/2026).
-  classe <- if (!colorir || pct == 0) "neutra" else if ((pct > 0) != invertido) "alta" else "baixa"
-  seta <- if (pct > 0) "▲" else if (pct < 0) "▼" else "•"
-  sprintf("<div class='kpi-variacao %s'>%s %s%% %s</div>", classe, seta, fmt_pct(abs(pct)), texto)
+  if (round(abs(pct), 1) == 0) {
+    txt <- if (modo == "ano") sprintf("igual a %s", referencia) else sprintf("igual à %s", referencia)
+  } else if (modo == "ano") {
+    txt <- sprintf("%s%% a %s que em %s", fmt_pct(abs(pct)), ifelse(pct > 0, "mais", "menos"), referencia)
+  } else {
+    txt <- sprintf("%s%% %s da %s", fmt_pct(abs(pct)), ifelse(pct > 0, "acima", "abaixo"), referencia)
+  }
+  sprintf("<div class='kpi-variacao neutra'>%s</div>", txt)
 }
 ```
 
@@ -95,7 +102,7 @@ cat(sprintf(
 <div class="kpi-variacao neutra">base 100 = média histórica de %s (%d anos)</div>
 </div>',
   fmt_pct(kpi$indice_apagao_sp),
-  variacao_html(kpi$indice_apagao_sp - 100, texto = sprintf("vs. média histórica de %s", meses_pt[mes_ref]), invertido = FALSE),
+  variacao_html(kpi$indice_apagao_sp - 100, sprintf("média histórica de %s", meses_pt[mes_ref]), modo = "media"),
   meses_pt[mes_ref], kpi$indice_n_anos_base
 ))
 ```
@@ -132,9 +139,9 @@ cat(sprintf(
   # vale 1, de 1 casa a um bairro), que subia enquanto o FEC caía e contradizia a
   # manchete. Agora é o FEC do mês x 100, mesma métrica da manchete.
   fmt_pct(kpi$fec_mes_ref * 100),
-  variacao_html(kpi$fec_var_anopassado, texto = sprintf("vs. %s %d", meses_pt[mes_ref], ano_ref - 1)),
+  variacao_html(kpi$fec_var_anopassado, sprintf("%s de %d", meses_pt[mes_ref], ano_ref - 1)),
   fmt_n(kpi$unidades_atingidas),
-  variacao_html(kpi$var_unidades_ano_passado, texto = sprintf("vs. %s %d", meses_pt[mes_ref], ano_ref - 1)),
+  variacao_html(kpi$var_unidades_ano_passado, sprintf("%s de %d", meses_pt[mes_ref], ano_ref - 1)),
   fmt_n(kpi$maior_evento_uc), kpi$maior_evento_conjunto,
   fmt_pct(kpi$horas_media)
 ))
