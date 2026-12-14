@@ -289,12 +289,19 @@ if (!file.exists(html_path)) {
     }
   }
 
-  comparar_traco_html(serie_mensal_check, "n", "Mensal")
-  # tolerancia 0.5: o hovertemplate do grafico ja arredonda pra inteiro
-  # (%{y:.0f}), mas o valor numerico do traco em si nao e arredondado -
-  # tolerancia so de guarda contra ruido de ponto flutuante, nao pra
-  # mascarar divergencia real
-  comparar_traco_html(serie_mensal_check, "media_movel_12m", "Média móvel (12 meses)", tolerancia = 0.5)
+  # aba "Total" passou a mostrar FEC x 100 em 14/12/2026 (antes: contagem
+  # bruta). Compara o HTML contra bases/dec_fec_mensal_sp.rds (saída do
+  # 05_calcular_dec_fec.R), com média móvel recalculada por soma deslizante
+  # manual. A reagregação independente da contagem (camada 1) segue valendo
+  # para a aba "Por causa".
+  fec_check <- readRDS(here("bases", "dec_fec_mensal_sp.rds")) |>
+    mutate(data = as.Date(sprintf("%d-%02d-01", NumAno, mes_inicio))) |>
+    arrange(data) |>
+    mutate(fec100 = FEC * 100)
+  fec_check$fec100_mm12 <- sapply(seq_len(nrow(fec_check)), function(i)
+    if (i < 12) NA_real_ else sum(fec_check$fec100[(i - 11):i]) / 12)
+  comparar_traco_html(fec_check, "fec100", "FEC mensal", tolerancia = 1e-6)
+  comparar_traco_html(fec_check, "fec100_mm12", "FEC média móvel (12 meses)", tolerancia = 1e-6)
 
   comparar_traco_html(
     serie_causas_check |> filter(causa_label == "Meio ambiente"), "n", "Meio ambiente (mensal)"
