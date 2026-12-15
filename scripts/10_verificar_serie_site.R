@@ -1,12 +1,12 @@
-# Verifica se a série temporal mostrada no site (index.qmd, seção "Como
-# [mês] se compara à série histórica", abas "Total" e "Por causa") bate com
-# a base processada. Duas camadas de checagem, independentes entre si:
+# Verifica se a série temporal mostrada no site (panorama.qmd, seção
+# "Série histórica", abas "Total" e "Por causa"; até 14/12/2026 ficava no
+# index.qmd) bate com a base processada. Duas camadas de checagem, independentes entre si:
 #
 #   (1) reagregação da série feita do zero neste script - código
 #       independente do site/R/dados.R, pra pegar bug de lógica que reler o
 #       mesmo código não pegaria (contagem por mês, média móvel de 12m
 #       recalculada por soma deslizante manual, não por stats::filter);
-#   (2) o HTML de fato publicado (site/_site/index.html) - extrai o JSON
+#   (2) o HTML de fato publicado (site/_site/panorama.html) - extrai o JSON
 #       que os widgets plotly embutem na página e compara contra a base
 #       atual, ou seja, checa o que o leitor realmente vê, não só o objeto
 #       R em memória (pode ter ficado desatualizado se alguém esqueceu de
@@ -54,20 +54,25 @@ serie_mensal_check <- base |>
   arrange(data) |>
   mutate(media_movel_12m = media_movel_manual(n))
 
-# aba "Por causa" do site usa causa_03 direto (MEIO AMBIENTE / PROPRIAS DO
-# SISTEMA), não a taxonomia causa_04 reagrupada de mapear_causa_final()
-# (essa é só do gráfico de barras de causas do mês/12m, seção diferente)
-serie_causas_check <- base |>
-  filter(causa_03 %in% c("MEIO AMBIENTE", "PROPRIAS DO SISTEMA")) |>
-  count(NumAno, mes_inicio, causa_03, name = "n") |>
-  mutate(
-    data = as.Date(sprintf("%d-%02d-01", NumAno, mes_inicio)),
-    causa_label = ifelse(causa_03 == "MEIO AMBIENTE", "Meio ambiente", "Próprias do sistema")
-  ) |>
-  arrange(data) |>
-  group_by(causa_label) |>
-  mutate(media_movel_12m = media_movel_manual(n)) |>
-  ungroup()
+# Desde 15/12/2026 as abas do Panorama usam interrupções por 100 unidades
+# consumidoras (todas e indicador oficial), não mais contagem de ocorrências.
+# Reagregado aqui em R base, sem reaproveitar o código de site/R/dados.R.
+am <- base$NumAno * 100 + base$mes_inicio
+prim <- !duplicated(paste(am, base$IdeConjuntoUnidadeConsumidora))
+consumidores <- tapply(base$NumConsumidorConjunto[prim], am[prim], sum)
+oficial_lin <- !is.na(base$IdeMotivoInterrupcao) & base$IdeMotivoInterrupcao == 0
+por_mes <- function(sel) {
+  x <- tapply(base$NumUnidadeConsumidora[sel], factor(am[sel], levels = names(consumidores)), sum)
+  x[is.na(x)] <- 0
+  as.numeric(x) / as.numeric(consumidores) * 100
+}
+ams <- as.integer(names(consumidores))
+serie_check <- data.frame(
+  data = as.Date(sprintf("%d-%02d-01", ams %/% 100, ams %% 100)),
+  total = por_mes(rep(TRUE, nrow(base))), oficial = por_mes(oficial_lin),
+  meio = por_mes(base$causa_03 == "MEIO AMBIENTE"), proprias = por_mes(base$causa_03 == "PROPRIAS DO SISTEMA")
+)
+for (v in c("total", "oficial", "meio", "proprias")) serie_check[[paste0(v, "_mm12")]] <- media_movel_manual(serie_check[[v]])
 
 ## 2. Integridade da série (buracos, duplicatas, meses além do esperado) =====
 
@@ -128,7 +133,7 @@ writeLines(c(
   "env <- new.env()",
   'source("R/dados.R", local = env)',
   sprintf(
-    "saveRDS(list(serie_mensal = env$serie_mensal, serie_causas = env$serie_causas), %s)",
+    "saveRDS(list(serie_mensal = env$serie_mensal, serie_causas = env$serie_causas, serie_evolucao = env$serie_evolucao), %s)",
     deparse(saida_path)
   )
 ), wrapper_path)
@@ -181,44 +186,41 @@ if (nrow(diff_mm) > 0) {
   ok("media movel de 12 meses (Total) identica entre site/R/dados.R e o recalculo manual")
 }
 
-# 3b. Por causa ---------------------------------------------------------------
-comparar_causas <- env_site$serie_causas |>
-  select(data, causa_label, n_site = n, mm_site = media_movel_12m) |>
-  full_join(
-    serie_causas_check |> select(data, causa_label, n_check = n, mm_check = media_movel_12m),
-    by = c("data", "causa_label")
-  )
-
-diff_causas_n <- comparar_causas |> filter(is.na(n_site) | is.na(n_check) | n_site != n_check)
-if (nrow(diff_causas_n) > 0) {
-  avisar(sprintf(
-    "%d linha(s) causa/mes com contagem divergente:\n%s",
-    nrow(diff_causas_n), paste(capture.output(print(diff_causas_n, n = Inf)), collapse = "\n")
-  ))
-} else {
-  ok("contagem mensal por causa (Meio ambiente / Proprias do sistema) identica entre site/R/dados.R e a reagregacao independente")
+# 3b. Interrupções por 100 unidades: total, oficial e por causa --------------
+comparar_100 <- function(df_site, col_site, col_check, rotulo) {
+  x <- merge(data.frame(data = df_site$data, s = df_site[[col_site]]),
+             data.frame(data = serie_check$data, k = serie_check[[col_check]]), by = "data", all = TRUE)
+  ruim <- xor(is.na(x$s), is.na(x$k)) | (!is.na(x$s) & !is.na(x$k) & abs(x$s - x$k) > 1e-6)
+  if (any(ruim)) avisar(sprintf("%s: %d mes(es) divergentes:\n%s", rotulo, sum(ruim), paste(capture.output(print(x[ruim, ])), collapse = "\n")))
+  else ok(sprintf("%s identica entre site/R/dados.R e a reagregacao independente", rotulo))
+}
+for (v in c("total", "oficial")) {
+  comparar_100(env_site$serie_evolucao, v, v, paste("serie por 100 UC,", v))
+  comparar_100(env_site$serie_evolucao, paste0(v, "_mm12"), paste0(v, "_mm12"), paste("media de 12 meses,", v))
+}
+for (g in list(c("Meio ambiente", "meio"), c("Próprias do sistema", "proprias"))) {
+  sub <- env_site$serie_causas[env_site$serie_causas$causa_label == g[1], ]
+  comparar_100(sub, "por100", g[2], paste("causa,", g[1]))
+  comparar_100(sub, "por100_mm12", paste0(g[2], "_mm12"), paste("media de 12 meses,", g[1]))
 }
 
-diff_causas_mm <- comparar_causas |>
-  filter(!is.na(mm_site) | !is.na(mm_check)) |>
-  filter(is.na(mm_site) != is.na(mm_check) | abs(mm_site - mm_check) > 1e-6)
-if (nrow(diff_causas_mm) > 0) {
-  avisar(sprintf(
-    "%d linha(s) causa/mes com media movel de 12m divergente:\n%s",
-    nrow(diff_causas_mm), paste(capture.output(print(diff_causas_mm, n = Inf)), collapse = "\n")
-  ))
-} else {
-  ok("media movel de 12 meses por causa identica entre site/R/dados.R e o recalculo manual")
-}
+# o oficial calculado aqui tem de seguir o FEC de 05_calcular_dec_fec.R (denominador
+# escolhido de outro jeito: diferenças de até ~0,3 por 100 UC são esperadas)
+fec_ref <- readRDS(here("bases", "dec_fec_mensal_sp.rds"))
+fec_ref <- data.frame(data = as.Date(sprintf("%d-%02d-01", fec_ref$NumAno, fec_ref$mes_inicio)), f = fec_ref$FEC * 100)
+dif_fec <- merge(serie_check[, c("data", "oficial")], fec_ref, by = "data", all = TRUE)
+dif_fec <- abs(dif_fec$oficial - dif_fec$f)
+if (anyNA(dif_fec) || max(dif_fec) > 0.5) avisar("indicador oficial do Panorama se afasta mais de 0,5 por 100 UC do FEC de 05_calcular_dec_fec.R") else
+  ok(sprintf("indicador oficial acompanha o FEC de 05_calcular_dec_fec.R (maior diferenca: %.2f por 100 UC)", max(dif_fec)))
 
 }
 
-## 4. Compara contra o HTML de fato publicado (site/_site/index.html) ========
+## 4. Compara contra o HTML de fato publicado (site/_site/panorama.html) ========
 
 # extrai o JSON embutido de cada widget plotly e localiza os tracos pelo
 # campo "name" (nao pela ordem de aparicao no HTML - mais robusto a
 # mudanca de layout da pagina, ex. se uma aba nova for inserida antes)
-html_path <- here("site", "_site", "index.html")
+html_path <- here("site", "_site", "panorama.html")
 
 if (!file.exists(html_path)) {
   avisar(sprintf(
@@ -230,7 +232,7 @@ if (!file.exists(html_path)) {
   base_mtime <- file.info(here("bases", "interrupcoes-energia-sampa-2018-2026.rds"))$mtime
   if (html_mtime < base_mtime) {
     avisar(sprintf(
-      "site/_site/index.html (%s) e mais antigo que a base (%s) - renderizar de novo antes de confiar nesta checagem",
+      "site/_site/panorama.html (%s) e mais antigo que a base (%s) - renderizar de novo antes de confiar nesta checagem",
       html_mtime, base_mtime
     ))
   }
@@ -270,7 +272,7 @@ if (!file.exists(html_path)) {
   comparar_traco_html <- function(traco_check, coluna_check, nome_traco, tolerancia = 0) {
     html_df <- extrair_traco(nome_traco)
     if (is.null(html_df)) {
-      avisar(sprintf("nao encontrei o traco '%s' no HTML publicado (nome mudou no index.qmd? script desatualizado)", nome_traco))
+      avisar(sprintf("nao encontrei o traco '%s' no HTML publicado (nome mudou no panorama.qmd? script desatualizado)", nome_traco))
       return(invisible())
     }
     comp <- traco_check |>
@@ -289,26 +291,17 @@ if (!file.exists(html_path)) {
     }
   }
 
-  # aba "Total" passou a mostrar FEC x 100 em 14/12/2026 (antes: contagem
-  # bruta). Compara o HTML contra bases/dec_fec_mensal_sp.rds (saída do
-  # 05_calcular_dec_fec.R), com média móvel recalculada por soma deslizante
-  # manual. A reagregação independente da contagem (camada 1) segue valendo
-  # para a aba "Por causa".
-  fec_check <- readRDS(here("bases", "dec_fec_mensal_sp.rds")) |>
-    mutate(data = as.Date(sprintf("%d-%02d-01", NumAno, mes_inicio))) |>
-    arrange(data) |>
-    mutate(fec100 = FEC * 100)
-  fec_check$fec100_mm12 <- sapply(seq_len(nrow(fec_check)), function(i)
-    if (i < 12) NA_real_ else sum(fec_check$fec100[(i - 11):i]) / 12)
-  comparar_traco_html(fec_check, "fec100", "FEC mensal", tolerancia = 1e-6)
-  comparar_traco_html(fec_check, "fec100_mm12", "FEC média móvel (12 meses)", tolerancia = 1e-6)
-
-  comparar_traco_html(
-    serie_causas_check |> filter(causa_label == "Meio ambiente"), "n", "Meio ambiente (mensal)"
-  )
-  comparar_traco_html(
-    serie_causas_check |> filter(causa_label == "Próprias do sistema"), "n", "Próprias do sistema (mensal)"
-  )
+  # só os gráficos da série histórica: os nomes "Indicador oficial" também existem no
+  # gráfico "Três números por ano" (eixo de anos, barras), que é ignorado aqui
+  blocos <- blocos[!grepl("Dias extremos", blocos, fixed = TRUE)]
+  comparar_traco_html(serie_check, "total", "Todas as interrupções (mensal)", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "oficial", "Indicador oficial (mensal)", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "total_mm12", "Todas as interrupções", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "oficial_mm12", "Indicador oficial", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "meio", "Meio ambiente (mensal)", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "proprias", "Próprias do sistema (mensal)", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "meio_mm12", "Meio ambiente", tolerancia = 1e-6)
+  comparar_traco_html(serie_check, "proprias_mm12", "Próprias do sistema", tolerancia = 1e-6)
 }
 
 ## 5. Resumo ===================================================================

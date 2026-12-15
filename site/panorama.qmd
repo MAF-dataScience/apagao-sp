@@ -1,0 +1,298 @@
+---
+title: "Panorama"
+pagetitle: "Panorama — Apagão-SP"
+description: "Tendências das interrupções de energia elétrica na cidade de São Paulo desde 2018: indicador oficial e total, dias de grande apagão, clima e série histórica."
+---
+
+```{r}
+#| label: setup-panorama
+#| echo: false
+#| message: false
+#| warning: false
+
+source("R/dados.R")
+library(plotly)
+library(leaflet)
+library(gt)
+library(scales)
+
+fmt_n   <- function(x) scales::comma(x, big.mark = ".", decimal.mark = ",", accuracy = 1)
+fmt_pct <- function(x) scales::comma(x, big.mark = ".", decimal.mark = ",", accuracy = 0.1)
+
+# Data de publicação desta edição — só mês/ano (fixa, não deriva de Sys.Date()),
+# mesmo estilo de mes_ref_label ("julho 2026"). Atualizar manualmente a cada
+# publicação mensal (mesma convenção manual de edicoes.qmd).
+data_publicacao <- "dezembro 2026"
+
+# Verbo da variação no texto da manchete ("subiu 3,2%" / "caiu 3,2%" e
+# "3,2% acima" / "3,2% abaixo"), pra não sair "subiu -4,5%" (14/11/2026).
+variou <- function(x) sprintf("%s %s%%", ifelse(x >= 0, "subiu", "caiu"), fmt_pct(abs(x)))
+acima_abaixo <- function(x) sprintf("%s%% %s", fmt_pct(abs(x)), ifelse(x >= 0, "acima", "abaixo"))
+
+# Variação dos cards escrita por extenso, em cinza (14/12/2026, decisão do Marco).
+# Antes era seta ▲/▼ + cor (vermelho = piora, verde = melhora): exigia decodificar
+# símbolo, cor e base de comparação, e o verde soava como elogio ao mês.
+# modo "ano": "9,1% a menos que em outubro de 2025"; modo "media": "8,5% abaixo
+# da média histórica de outubro".
+variacao_html <- function(pct, referencia, modo = c("ano", "media")) {
+  modo <- match.arg(modo)
+  if (is.na(pct)) return("<div class='kpi-variacao neutra'>sem comparação</div>")
+  if (round(abs(pct), 1) == 0) {
+    txt <- if (modo == "ano") sprintf("igual a %s", referencia) else sprintf("igual à %s", referencia)
+  } else if (modo == "ano") {
+    txt <- sprintf("%s%% a %s que em %s", fmt_pct(abs(pct)), ifelse(pct > 0, "mais", "menos"), referencia)
+  } else {
+    txt <- sprintf("%s%% %s da %s", fmt_pct(abs(pct)), ifelse(pct > 0, "acima", "abaixo"), referencia)
+  }
+  sprintf("<div class='kpi-variacao neutra'>%s</div>", txt)
+}
+```
+
+
+```{r}
+#| label: setup-panorama-extra
+#| echo: false
+fmt_h <- function(x) scales::comma(x, big.mark = ".", decimal.mark = ",", accuracy = 0.1)
+periodo_txt <- if (mes_ref == 12) sprintf("em %d", ano_ref) else sprintf("de janeiro a %s de %d", meses_pt[mes_ref], ano_ref)
+```
+
+Dados até `r sub(" ", " de ", mes_ref_label)`, atualizados a cada edição. A notícia do mês está na [Edição do mês](index.qmd).
+
+## Três números por ano
+
+```{r}
+#| label: grafico-tres-numeros-ano
+#| echo: false
+#| message: false
+#| warning: false
+
+g3a <- tres_numeros_ano |> mutate(ano_txt = as.character(ano))
+plot_ly(g3a, x = ~ano_txt) |>
+  add_bars(y = ~dec_comuns, name = "Dias comuns", marker = list(color = "#f5b27f"),
+           hovertemplate = "%{x}, dias comuns: %{y:.1f} h<extra></extra>") |>
+  add_bars(y = ~dec_extremos, name = "Dias extremos", marker = list(color = "#e66101"),
+           hovertemplate = "%{x}, dias extremos: %{y:.1f} h<extra></extra>") |>
+  add_markers(y = ~dec_oficial, name = "Indicador oficial", marker = list(color = "#3b6ea8", size = 11, symbol = "diamond"),
+              hovertemplate = "%{x}, indicador oficial: %{y:.1f} h<extra></extra>") |>
+  layout(
+    barmode = "stack", bargap = 0.35,
+    showlegend = TRUE,
+    legend = list(orientation = "h", x = 0, y = 1.12),
+    xaxis = list(title = "", showgrid = FALSE),
+    yaxis = list(title = "Horas sem luz por unidade consumidora", rangemode = "tozero"),
+    margin = list(t = 10)
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+::: {.legenda-grafico}
+Horas sem energia por unidade consumidora de janeiro a `r meses_pt[mes_ref]` de cada ano, o mesmo período em todos os anos. A barra inteira é o total, com todas as interrupções; a parte escura são os dias extremos pela regra do IEEE<sup>1</sup>. O losango azul é o indicador oficial (DEC sem as interrupções expurgadas pela distribuidora).
+:::
+
+## A rede está aguentando o clima?
+
+```{r}
+#| label: clima-cards
+#| echo: false
+#| results: asis
+
+base_grandes <- tres_base_1822$dias_grandes
+cat(sprintf(
+'<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-rotulo">Dias de grande apagão<sup>2</sup></div>
+<div class="kpi-valor">%d</div>
+<div class="kpi-variacao neutra">%s; média de %s no mesmo período em 2018–2022</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-rotulo">Tempo forte que vira apagão extremo<sup>3</sup></div>
+<div class="kpi-valor">%s%%</div>
+<div class="kpi-variacao neutra">dos dias de chuva ou vento forte em 2023–%d; eram %s%% em 2018–2022</div>
+</div>
+</div>',
+  tres_ref$dias_grandes, periodo_txt, fmt_pct(base_grandes),
+  fmt_pct(clima_pct_recente), ano_fim_recente, fmt_pct(clima_pct_antes)
+))
+```
+
+```{r}
+#| label: grafico-dias-grandes
+#| echo: false
+#| message: false
+#| warning: false
+
+gd <- dias_ano |> mutate(ano_txt = ifelse(meses < 12, sprintf("%d (até %s)", ano, substr(meses_pt[meses], 1, 3)), as.character(ano)),
+                         cor = ifelse(meses < 12, "#f5b27f", "#e66101"))
+plot_ly(gd, x = ~ano_txt, y = ~dias_grandes, type = "bar", marker = list(color = ~cor),
+        hovertemplate = "%{x}: %{y} dias de grande apagão<extra></extra>") |>
+  layout(
+    showlegend = FALSE, bargap = 0.35,
+    xaxis = list(title = "", showgrid = FALSE, categoryorder = "array", categoryarray = gd$ano_txt),
+    yaxis = list(title = "Dias com mais de 50 mil unidades sem luz ao mesmo tempo", rangemode = "tozero"),
+    margin = list(t = 10)
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+::: {.legenda-grafico}
+Dias por ano em que mais de 50 mil unidades consumidoras ficaram sem energia ao mesmo tempo (nota 2). A barra clara é o ano em curso, ainda incompleto. Em 2018 e 2019, a base tem dados de 82 dos 99 conjuntos elétricos da capital. Por isso, a contagem desses dois anos e a média de 2018–2022 podem estar subestimadas.
+:::
+
+## Série histórica
+
+::: {.panel-tabset}
+
+## Total
+
+```{r}
+#| label: grafico-serie
+#| echo: false
+#| message: false
+#| warning: false
+
+# Indicador trocado em 15/12/2026 (Marco): era só o FEC oficial; agora todas as
+# interrupções e o oficial, no mesmo desenho da página do mês (lá, trimestral).
+# Nomes dos traços conferidos por scripts/10_verificar_serie_site.R.
+ev <- serie_evolucao
+ev_mm <- ev |> filter(!is.na(total_mm12))
+ev_fim <- tail(ev, 1)
+rotulo_fim <- function(d, v) list(
+  x = format(d$data), y = d[[v]], text = sprintf("<b>%s</b>", fmt_n(d[[v]])),
+  showarrow = FALSE, xanchor = "left", xshift = 8, font = list(size = 14, color = "#2b2b2b"))
+
+plot_ly() |>
+  add_lines(data = ev, x = ~data, y = ~total, name = "Todas as interrupções (mensal)", legendgroup = "t", showlegend = FALSE,
+            line = list(color = "rgba(230,97,1,0.35)", width = 1.5),
+            hovertemplate = "%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra></extra>") |>
+  add_lines(data = ev, x = ~data, y = ~oficial, name = "Indicador oficial (mensal)", legendgroup = "o", showlegend = FALSE,
+            line = list(color = "rgba(59,110,168,0.35)", width = 1.5),
+            hovertemplate = "%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra></extra>") |>
+  add_lines(data = ev_mm, x = ~data, y = ~total_mm12, name = "Todas as interrupções", legendgroup = "t",
+            line = list(color = "#e66101", width = 3.5),
+            hovertemplate = "12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra></extra>") |>
+  add_lines(data = ev_mm, x = ~data, y = ~oficial_mm12, name = "Indicador oficial", legendgroup = "o",
+            line = list(color = "#3b6ea8", width = 3.5),
+            hovertemplate = "12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra></extra>") |>
+  layout(
+    showlegend = TRUE,
+    legend = list(orientation = "h", x = 0, y = 1.12),
+    xaxis = list(title = "", showgrid = FALSE),
+    yaxis = list(title = "Interrupções por mês a cada 100 unidades", rangemode = "tozero"),
+    margin = list(t = 10, r = 40),
+    annotations = list(rotulo_fim(ev_fim, "total_mm12"), rotulo_fim(ev_fim, "oficial_mm12"))
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+::: {.legenda-grafico}
+Interrupções por mês a cada 100 unidades consumidoras. As linhas fortes são a média dos últimos 12 meses; as claras, o valor de cada mês. Em laranja, todas as interrupções. Em azul, o indicador oficial (FEC), sem as interrupções expurgadas pela distribuidora. Ver [Metodologia](metodologia.qmd#o-indicador-oficial-e-o-total).
+:::
+
+## `r ano_ref` vs. `r ano_ref - 1`
+
+```{r}
+#| label: grafico-ano-a-ano
+#| echo: false
+#| message: false
+#| warning: false
+
+aa <- serie_evolucao |>
+  filter(ano %in% c(ano_ref - 1, ano_ref)) |>
+  mutate(mes_rotulo = factor(meses_pt[mes], levels = meses_pt))
+
+plot_ly() |>
+  add_trace(type = "scatter", mode = "lines+markers", data = filter(aa, ano == ano_ref - 1), x = ~mes_rotulo, y = ~total, name = as.character(ano_ref - 1),
+            line = list(color = "rgba(230,97,1,0.55)", width = 2, dash = "dot"), marker = list(color = "rgba(230,97,1,0.55)", size = 5),
+            hovertemplate = paste0("%{x} ", ano_ref - 1, ", todas as interrupções: %{y:.1f}<extra></extra>")) |>
+  add_trace(type = "scatter", mode = "lines+markers", data = filter(aa, ano == ano_ref), x = ~mes_rotulo, y = ~total, name = as.character(ano_ref),
+            line = list(color = "#e66101", width = 2.5), marker = list(color = "#e66101", size = 7),
+            hovertemplate = paste0("%{x} ", ano_ref, ", todas as interrupções: %{y:.1f}<extra></extra>")) |>
+  layout(
+    showlegend = TRUE,
+    legend = list(orientation = "h", x = 0, y = 1.12),
+    xaxis = list(title = "", showgrid = FALSE, categoryorder = "array", categoryarray = meses_pt),
+    yaxis = list(title = "Interrupções a cada 100 unidades", rangemode = "tozero"),
+    margin = list(t = 10, r = 40)
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+::: {.legenda-grafico}
+Interrupções a cada 100 unidades consumidoras, com o valor de cada mês, sem média. Linha cheia: `r ano_ref`. Linha pontilhada: `r ano_ref - 1`. Conta todas as interrupções, inclusive as que ficam fora do indicador oficial. Comparar o mesmo mês de anos diferentes elimina o efeito da época do ano.
+:::
+
+## Por causa
+
+```{r}
+#| label: grafico-serie-causas
+#| echo: false
+#| message: false
+#| warning: false
+
+meio_ambiente <- serie_causas |> filter(causa_label == "Meio ambiente")
+proprias_sistema <- serie_causas |> filter(causa_label == "Próprias do sistema")
+
+plot_ly() |>
+  add_lines(data = meio_ambiente, x = ~data, y = ~por100, name = "Meio ambiente (mensal)", legendgroup = "ma", showlegend = FALSE,
+            line = list(color = "rgba(26,150,80,0.35)", width = 1.5),
+            hovertemplate = "%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra></extra>") |>
+  add_lines(data = proprias_sistema, x = ~data, y = ~por100, name = "Próprias do sistema (mensal)", legendgroup = "ps", showlegend = FALSE,
+            line = list(color = "rgba(43,43,43,0.3)", width = 1.5),
+            hovertemplate = "%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra></extra>") |>
+  add_lines(data = filter(meio_ambiente, !is.na(por100_mm12)), x = ~data, y = ~por100_mm12, name = "Meio ambiente", legendgroup = "ma",
+            line = list(color = "#1a9850", width = 3.5),
+            hovertemplate = "12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra></extra>") |>
+  add_lines(data = filter(proprias_sistema, !is.na(por100_mm12)), x = ~data, y = ~por100_mm12, name = "Próprias do sistema", legendgroup = "ps",
+            line = list(color = "#2b2b2b", width = 3.5),
+            hovertemplate = "12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra></extra>") |>
+  layout(
+    showlegend = TRUE,
+    legend = list(orientation = "h", x = 0, y = 1.12),
+    xaxis = list(title = "", showgrid = FALSE),
+    yaxis = list(title = "Interrupções por mês a cada 100 unidades", rangemode = "tozero"),
+    margin = list(t = 10, r = 40),
+    annotations = list(rotulo_fim(tail(meio_ambiente, 1), "por100_mm12"), rotulo_fim(tail(proprias_sistema, 1), "por100_mm12"))
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+::: {.legenda-grafico}
+Interrupções por mês a cada 100 unidades consumidoras, pelos dois maiores grupos de causa da ANEEL, contando todas as interrupções. As linhas fortes são a média dos últimos 12 meses; as claras, o valor de cada mês. "Meio ambiente" inclui vento e árvore ou vegetação, entre outras causas. "Próprias do sistema" inclui falha de equipamento e sobrecarga. Ver [Metodologia](metodologia.qmd#causas).
+:::
+
+:::
+
+A série cobre `r min(serie_evolucao$data) |> format("%m/%Y")` a `r max(serie_evolucao$data) |> format("%m/%Y")`.
+
+## Distritos mais afetados nos últimos 12 meses<sup>4</sup>
+
+Interrupções por mês a cada 100 unidades consumidoras do distrito, na média dos últimos 12 meses. Na cidade toda, foram `r fmt_n(tail(serie_evolucao$total_mm12, 1))`.
+
+```{r}
+#| label: ranking-12m
+#| echo: false
+#| message: false
+#| warning: false
+
+ranking_12m |>
+  gt() |>
+  fmt_number(columns = `Interrupções`, decimals = 0, sep_mark = ".", dec_mark = ",") |>
+  fmt_number(columns = `Duração (h)`, decimals = 1, sep_mark = ".", dec_mark = ",") |>
+  cols_align(align = "right", columns = c(`Interrupções`, `Duração (h)`)) |>
+  cols_label(`Interrupções` = "Interrupções por mês a cada 100 unidades", `Duração (h)` = html("Duração (h)<sup>5</sup>")) |>
+  tab_style(style = cell_fill(color = "#fff4e8"), locations = cells_body(rows = 1:3)) |>
+  opt_row_striping()
+```
+
+
+::: {.notas-rodape}
+<sup>1</sup> dia extremo é o dia em que o DEC diário da cidade passou do limite calculado pela regra do IEEE 1366 (método 2,5 beta) com os dias de 2018 a 2022: `r fmt_pct(limiar_ieee_min)` minutos sem luz por unidade consumidora, quando um dia típico tem menos de 1 minuto. O limite fica fixo para que a piora não seja absorvida como "novo normal". Dias comuns + dias extremos = total.
+
+<sup>2</sup> dia em que, em algum momento, mais de 50 mil unidades consumidoras estavam sem energia ao mesmo tempo, em interrupções de 1 hora ou mais. É o critério que obriga as distribuidoras dos EUA a comunicar o governo federal (formulário OE-417 do Departamento de Energia) e equivale a cerca de 1% das unidades da capital.
+
+<sup>3</sup> tempo forte: chuva acima de `r fmt_pct(chuva_p95)` mm no dia (percentil 95 dos dias com chuva, índice da Organização Meteorológica Mundial) ou rajada acima de `r fmt_pct(rajada_p98)` km/h (percentil 98), na estação do INMET no Mirante de Santana, com base em 2006–2025. A porcentagem é a parcela desses dias que virou dia extremo (nota 1). Ver [Metodologia](metodologia.qmd#clima).
+
+<sup>4</sup> o microdado da ANEEL não identifica o distrito de cada interrupção, só o conjunto elétrico e o alimentador. O número por distrito é uma estimativa: cada interrupção é repartida entre os distritos que o alimentador atende, na proporção dos clientes que ele tem em cada um. O total é dividido pelas unidades consumidoras do distrito, para comparar distritos de tamanhos diferentes. Marsilac fica fora da tabela: com cerca de 2 mil unidades, um só evento pesa muito na taxa. Detalhes em [Metodologia](metodologia.qmd#geografia).
+
+<sup>5</sup> duração média ponderada por unidade consumidora atingida naquele distrito — mesmo método da "Duração média" da [Edição do mês](index.qmd), agora aplicado por distrito (usando a mesma estimativa de repartição da nota 4).
+:::

@@ -18,6 +18,8 @@ website:
     left:
       - href: index.qmd
         text: "Edição do mês"
+      - href: panorama.qmd
+        text: "Panorama"
       - href: edicoes.qmd
         text: "Edições anteriores"
       - href: metodologia.qmd

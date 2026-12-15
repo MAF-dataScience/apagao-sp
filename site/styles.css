@@ -112,19 +112,20 @@ h4.manchete {
 .kpi-variacao.baixa { color: #1e8449; }
 .kpi-variacao.neutra { color: #888; }
 
-.kpi-indice {
+/* .kpi-indice: classe antiga, usada pelas edicoes arquivadas, que leem este mesmo arquivo */
+.kpi-principal, .kpi-indice {
   background: #fff4e8;
   border: 1px solid var(--apagao-laranja-claro);
   border-left: 6px solid var(--apagao-laranja);
   margin-top: 1.2rem;
 }
 
-.kpi-indice .kpi-valor {
+.kpi-principal .kpi-valor, .kpi-indice .kpi-valor {
   font-size: 3rem;
-  color: var(--apagao-laranja);
+  color: var(--apagao-cinza-escuro);
 }
 
-.kpi-indice .kpi-rotulo {
+.kpi-principal .kpi-rotulo, .kpi-indice .kpi-rotulo {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--apagao-cinza-escuro);

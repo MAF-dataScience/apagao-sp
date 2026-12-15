@@ -107,18 +107,8 @@ serie_mensal <- base |>
 # Série mensal por causa (nível causa_03) - "Meio ambiente" vs. "Próprias do
 # sistema", usada na 2a aba do gráfico histórico (pedido de Marco,
 # 25/08/2026 - explorar se a fatia climática vem crescendo ao longo dos anos)
-serie_causas <- base |>
-  filter(causa_03 %in% c("MEIO AMBIENTE", "PROPRIAS DO SISTEMA")) |>
-  group_by(NumAno, mes_inicio, causa_03) |>
-  summarise(n = n(), .groups = "drop") |>
-  mutate(
-    data = as.Date(sprintf("%d-%02d-01", NumAno, mes_inicio)),
-    causa_label = ifelse(causa_03 == "MEIO AMBIENTE", "Meio ambiente", "Próprias do sistema")
-  ) |>
-  arrange(data) |>
-  group_by(causa_label) |>
-  mutate(media_movel_12m = as.numeric(stats::filter(n, rep(1 / 12, 12), sides = 1))) |>
-  ungroup()
+# serie_causas: ver o fim do arquivo (desde 15/12/2026 pesa por unidades atingidas,
+# não conta mais ocorrências)
 
 # Mês de referência = mês mais recente com dado na base (não o mês corrente do calendário —
 # a fonte tem defasagem de publicação, ver página de Metodologia) ====
@@ -147,8 +137,9 @@ kpi <- list(
   var_unidades_ano_passado = variacao_pct(mes_ref_row$unidades_atingidas, mes_ano_passado_row$unidades_atingidas)
 )
 
-# Índice Apagão-SP (DEC normalizado, base 100 = média histórica do mesmo mês
-# calendário — decisão de 23/08/2026, ver bases/METODOLOGIA_DEC_FEC.md).
+# DEC e FEC oficiais contra a média histórica do mesmo mês calendário (decisão de
+# 23/08/2026, ver bases/METODOLOGIA_DEC_FEC.md). Até 15/12/2026 essa razão, em base
+# 100, era o Índice Apagão-SP, trocado pelo tempo sem luz (ver tempo_usual_min).
 # Comparar sempre o mesmo mês entre anos evita dois problemas de uma vez:
 # sazonalidade (sem precisar de média móvel) e o artefato de comparar ano
 # parcial (2026) contra ano cheio (achado de 24/08/2026 na mesma nota).
@@ -170,21 +161,18 @@ dec_fec_sp <- dec_fec_sp |>
   mutate(
     n_anos = n_anos_total - 1,
     dec_medio_historico = (soma_dec - DEC) / n_anos,
-    fec_medio_historico = (soma_fec - FEC) / n_anos,
-    indice_apagao_sp = DEC / dec_medio_historico * 100
+    fec_medio_historico = (soma_fec - FEC) / n_anos
   )
 
-indice_mes_ref_row <- dec_fec_sp |> filter(NumAno == ano_ref, mes_inicio == mes_ref)
+dfec_mes_ref_row <- dec_fec_sp |> filter(NumAno == ano_ref, mes_inicio == mes_ref)
 
-kpi$indice_apagao_sp <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$indice_apagao_sp else NA_real_
-kpi$dec_mes_ref       <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$DEC else NA_real_
-kpi$fec_mes_ref       <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$FEC else NA_real_
-kpi$indice_n_anos_base <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$n_anos else NA_integer_
-kpi$dec_medio_historico_mes <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$dec_medio_historico else NA_real_
-kpi$fec_medio_historico_mes <- if (nrow(indice_mes_ref_row) == 1) indice_mes_ref_row$fec_medio_historico else NA_real_
+kpi$dec_mes_ref       <- if (nrow(dfec_mes_ref_row) == 1) dfec_mes_ref_row$DEC else NA_real_
+kpi$fec_mes_ref       <- if (nrow(dfec_mes_ref_row) == 1) dfec_mes_ref_row$FEC else NA_real_
+kpi$dec_medio_historico_mes <- if (nrow(dfec_mes_ref_row) == 1) dfec_mes_ref_row$dec_medio_historico else NA_real_
+kpi$fec_medio_historico_mes <- if (nrow(dfec_mes_ref_row) == 1) dfec_mes_ref_row$fec_medio_historico else NA_real_
 
 # FEC e DEC do mês de referência (julho) vs. média histórica do MESMO MÊS
-# calendário (leave-one-out, já calculada acima pro Índice Apagão-SP) - aba
+# calendário (leave-one-out, já calculada acima) - aba
 # nova do gráfico de série histórica (pedido de Marco, 10/09/2026). Trocado
 # de "acumulado jan-mês de referência" pra "só o mês de referência" a pedido
 # de Marco: o recorte mensal isolado mostra uma alta ainda maior (~+55% na
@@ -316,34 +304,46 @@ montar_eventos_distrito <- function(base_periodo) {
     mutate(n_distrito = n_eventos * pct, uc_horas_distrito = uc_horas * pct, uc_distrito = uc_total * pct)
 }
 
-montar_ranking_distrito <- function(eventos_distrito_df, n_top = 10) {
+# Unidades consumidoras de cada distrito (cadastro da BDGD, dez/2022), denominador da
+# taxa. Conferido em 15/12/2026: a taxa da cidade por este caminho (42,5 por mês em 12
+# meses) fica perto da calculada com o NumConsumidorConjunto da ANEEL (44,2).
+uc_por_distrito <- alimentador_distrito_pct |>
+  group_by(cod_distrito, nome_distrito) |>
+  summarise(uc_cadastro = sum(n_uc), .groups = "drop")
+
+# Interrupções por mês a cada 100 unidades consumidoras do distrito. Desde 15/12/2026
+# (Marco): antes era a contagem de ocorrências, em que uma casa valia um bairro e os
+# distritos mais populosos subiam só pelo tamanho.
+taxa_por_distrito <- function(eventos_distrito_df, n_meses) {
   eventos_distrito_df |>
-    group_by(cod_distrito, nome_distrito) |>
-    summarise(
-      n = sum(n_distrito),
-      horas_media = sum(uc_horas_distrito) / sum(uc_distrito),
-      .groups = "drop"
-    ) |>
-    arrange(desc(n)) |>
-    slice_head(n = n_top) |>
+    group_by(cod_distrito) |>
+    summarise(uc_atingidas = sum(uc_distrito),
+              horas_media = sum(uc_horas_distrito) / sum(uc_distrito), .groups = "drop") |>
+    right_join(uc_por_distrito, by = "cod_distrito") |>
+    mutate(taxa = coalesce(uc_atingidas, 0) / uc_cadastro * 100 / n_meses)
+}
+
+# Distritos com menos de 10 mil unidades ficam fora do ranking (só Marsilac, com 2.261):
+# um único evento domina a taxa. Seguem no mapa. Decisão do Marco, 15/12/2026.
+uc_minimo_ranking <- 10000
+montar_ranking_distrito <- function(eventos_distrito_df, n_meses, n_top = 10) {
+  taxa_por_distrito(eventos_distrito_df, n_meses) |>
+    filter(uc_cadastro >= uc_minimo_ranking) |>
+    slice_max(taxa, n = n_top, with_ties = FALSE) |>
     transmute(
       Distrito = titulo_pt(nome_distrito),
-      `Interrupções` = round(n, 1),
+      `Interrupções` = round(taxa),
       `Duração (h)` = round(horas_media, 1)
     )
 }
 
 eventos_distrito <- montar_eventos_distrito(base_mes)
 
-mapa_contagem_distrito <- eventos_distrito |>
-  group_by(cod_distrito) |>
-  summarise(n = sum(n_distrito), .groups = "drop")
-
 geo_mapa <- distritos_geo |>
-  left_join(mapa_contagem_distrito, by = "cod_distrito") |>
-  mutate(n = ifelse(is.na(n), 0, n))
+  left_join(taxa_por_distrito(eventos_distrito, 1) |> select(cod_distrito, taxa), by = "cod_distrito") |>
+  mutate(taxa = coalesce(taxa, 0))
 
-ranking_mes <- montar_ranking_distrito(eventos_distrito)
+ranking_mes <- montar_ranking_distrito(eventos_distrito, n_meses = 1)
 
 # Últimos 12 meses (janela terminando no mês de referência, mesma janela
 # usada em media_movel_12m) - dá o "quem sofre cronicamente", não só o
@@ -353,9 +353,167 @@ base_12m <- base |>
   filter(data_mes >= (mes_ref_data %m-% months(11)), data_mes <= mes_ref_data)
 
 eventos_distrito_12m <- montar_eventos_distrito(base_12m)
-ranking_12m <- montar_ranking_distrito(eventos_distrito_12m)
+ranking_12m <- montar_ranking_distrito(eventos_distrito_12m, n_meses = 12)
 
 causas_12m <- base_12m |>
   mutate(causa_label = mapear_causa_final(causa_03, causa_04)) |>
   count(causa_label, sort = TRUE) |>
   mutate(pct = n / sum(n) * 100)
+
+# ==== Redesenho do monitor (decisões do Marco, 14-15/12/2026) ====
+# Ver 20261214_proposta_redesenho_monitor.md e o relatório em pesquisa/reports/.
+# Três números: (1) DEC pela régua oficial (sem as interrupções expurgadas pela
+# distribuidora); (2) DEC com todas as interrupções; (3) o total dividido em dias
+# comuns e dias extremos pela regra do IEEE 1366 (2,5 beta, régua FIXA 2018-2022).
+# Tudo a partir da mesma base (interrupções de 3 min ou mais), para que dias
+# comuns + dias extremos = total. A data do dia é a do início da interrupção
+# (DatInicioInterrupcao vem rotulado UTC mas é hora local; as.Date() sem tz).
+diario <- base |>
+  mutate(dia = as.Date(DatInicioInterrupcao), ano = as.integer(format(dia, "%Y")),
+         mes = as.integer(format(dia, "%m")),
+         chi_int = NumUnidadeConsumidora * total_horas,
+         expurgo = coalesce(IdeMotivoInterrupcao != 0, FALSE)) |>
+  group_by(dia, ano, mes) |>
+  # chi_int (por interrupção) com nome próprio: se fosse "chi", o sum() abaixo
+  # sobrescreveria a coluna antes do chi_exp ser calculado (sombreamento no summarise)
+  summarise(chi = sum(chi_int), chi_exp = sum(chi_int[expurgo]),
+            ci = sum(NumUnidadeConsumidora), ci_exp = sum(NumUnidadeConsumidora[expurgo]),
+            .groups = "drop")
+consumidores_mes <- base |>
+  group_by(NumAno, mes_inicio, IdeConjuntoUnidadeConsumidora) |>
+  summarise(c = first(NumConsumidorConjunto), .groups = "drop") |>
+  group_by(ano = NumAno, mes = mes_inicio) |> summarise(N = sum(c), .groups = "drop")
+diario <- diario |> left_join(consumidores_mes, by = c("ano", "mes")) |>
+  mutate(dec_min = chi / N * 60)
+
+# Limiar fixo do IEEE (T = exp(média + 2,5 dp) do log do DEC diário de 2018-2022)
+limiar_ieee <- function(x) { l <- log(x[x > 0]); exp(mean(l) + 2.5 * sd(l)) }
+limiar_ieee_min <- limiar_ieee(diario$dec_min[diario$ano <= 2022])
+
+# Dias de grande apagão: pico acima de 50 mil consumidores sem luz ao mesmo tempo
+# (interrupções de 1 h ou mais), critério do formulário OE-417 do DOE/EUA.
+ev_1h <- base |> filter(total_horas >= 1) |>
+  transmute(ini = DatInicioInterrupcao, fim = DatFimInterrupcao, uc = NumUnidadeConsumidora) |>
+  filter(!is.na(ini), !is.na(fim), fim > ini)
+pico_diario <- bind_rows(tibble(t = ev_1h$ini, d = ev_1h$uc), tibble(t = ev_1h$fim, d = -ev_1h$uc)) |>
+  arrange(t, d) |> mutate(simult = cumsum(d), dia = as.Date(t)) |>
+  group_by(dia) |> summarise(pico = max(simult), .groups = "drop")
+rm(ev_1h)
+
+diario <- diario |> left_join(pico_diario, by = "dia") |>
+  mutate(pico = coalesce(pico, 0), extremo = dec_min > limiar_ieee_min, grande = pico > 50000)
+
+# Três números por ano, sempre de janeiro até o mês de referência (mesmo período
+# em todos os anos, para comparar 2026 parcial com os anteriores).
+tres_numeros_ano <- diario |> filter(mes <= mes_ref) |>
+  group_by(ano) |>
+  summarise(N = mean(N[!duplicated(mes)]),
+            dec_total = sum(chi) / N, dec_oficial = sum(chi - chi_exp) / N,
+            dec_comuns = sum(chi[!extremo]) / N, dec_extremos = sum(chi[extremo]) / N,
+            fec_total = sum(ci) / N, fec_oficial = sum(ci - ci_exp) / N,
+            dias_extremos = sum(extremo), dias_grandes = sum(grande), .groups = "drop") |>
+  mutate(pct_fora_oficial = (1 - dec_oficial / dec_total) * 100)
+tres_ref <- tres_numeros_ano |> filter(ano == ano_ref)
+tres_base_1822 <- tres_numeros_ano |> filter(ano <= 2022) |>
+  summarise(across(c(dec_total, dec_oficial, dias_extremos, dias_grandes), mean))
+
+# Dias de grande apagão e dias extremos por ano civil completo (ano de referência parcial)
+dias_ano <- diario |> group_by(ano) |>
+  summarise(meses = n_distinct(mes), dias_grandes = sum(grande), dias_extremos = sum(extremo), .groups = "drop")
+
+# Clima: INMET, estação A701 (Mirante de Santana). Chuva pelos percentis da OMM
+# (ETCCDI: p95 e p99 dos dias com chuva >= 1 mm) e rajada pelo percentil local
+# (p98 e p99,5), base 2006-2025. Decisão de 14/12/2026 (bases/FICHA_INMET.md).
+inmet <- readRDS(here("..", "bases", "inmet_sp_diario_estacao.rds")) |>
+  filter(est == "A701") |> mutate(ano = as.integer(format(dia, "%Y")), rajk = raj_max * 3.6)
+inmet_base <- inmet |> filter(ano >= 2006, ano <= 2025)
+chuva_p95 <- quantile(inmet_base$prec[inmet_base$prec >= 1], .95, na.rm = TRUE)
+rajada_p98 <- quantile(inmet_base$rajk, .98, na.rm = TRUE)
+clima_dia <- diario |> select(dia, ano, extremo) |>
+  left_join(inmet |> select(dia, prec, rajk), by = "dia") |>
+  mutate(tempo_forte = (prec > chuva_p95) | (rajk > rajada_p98))
+ano_fim_recente <- max(2023, ano_ref - 1)
+clima_periodos <- clima_dia |> filter(!is.na(tempo_forte), tempo_forte, ano <= ano_fim_recente) |>
+  mutate(periodo = ifelse(ano <= 2022, "antes", "recente")) |>
+  group_by(periodo) |> summarise(dias = n(), viraram = sum(extremo), pct = viraram / dias * 100, .groups = "drop")
+clima_pct_antes <- clima_periodos$pct[clima_periodos$periodo == "antes"]
+clima_pct_recente <- clima_periodos$pct[clima_periodos$periodo == "recente"]
+
+# Três números só do mês de referência, para cada ano (pedido do Marco, 15/12/2026:
+# a seção "O que o indicador oficial deixa de fora" é sobre o mês da edição).
+tres_numeros_mes <- diario |> filter(mes == mes_ref) |>
+  group_by(ano) |>
+  summarise(N = first(N),
+            dec_total = sum(chi) / N, dec_oficial = sum(chi - chi_exp) / N,
+            dec_comuns = sum(chi[!extremo]) / N, dec_extremos = sum(chi[extremo]) / N,
+            dias_extremos = sum(extremo), .groups = "drop") |>
+  mutate(pct_fora_oficial = (1 - dec_oficial / dec_total) * 100)
+tres_mes_ref <- tres_numeros_mes |> filter(ano == ano_ref)
+
+# Série de interrupções da página do mês, agrupada de n_meses_ponto em n_meses_ponto
+# meses (3 = trimestral; 2 = bimestral). Os grupos terminam sempre no mês de
+# referência (ago-out em outubro, set-nov em novembro), para o último ponto nunca
+# ser um período incompleto. Valor = média mensal do grupo, x 100, na mesma
+# escala do card do FEC. Pedido do Marco, 15/12/2026.
+n_meses_ponto <- 3
+serie_periodos <- diario |>
+  group_by(ano, mes) |>
+  summarise(N = first(N), total = sum(ci) / N * 100, oficial = sum(ci - ci_exp) / N * 100, .groups = "drop") |>
+  mutate(par = ((ano_ref * 12 + mes_ref) - (ano * 12 + mes)) %/% n_meses_ponto) |>
+  filter(par >= 0) |>
+  arrange(ano, mes) |>
+  group_by(par) |>
+  filter(n() == n_meses_ponto) |>
+  summarise(
+    data = as.Date(sprintf("%d-%02d-01", last(ano), last(mes))),
+    rotulo = ifelse(first(ano) == last(ano),
+                    sprintf("%s-%s/%d", substr(meses_pt[first(mes)], 1, 3), substr(meses_pt[last(mes)], 1, 3), last(ano)),
+                    sprintf("%s/%d-%s/%d", substr(meses_pt[first(mes)], 1, 3), first(ano), substr(meses_pt[last(mes)], 1, 3), last(ano))),
+    total = mean(total), oficial = mean(oficial), .groups = "drop") |>
+  arrange(data) |>
+  # média móvel de 12 meses (4 pontos trimestrais = 12 meses exatos)
+  mutate(across(c(total, oficial), ~ as.numeric(stats::filter(.x, rep(n_meses_ponto / 12, 12 / n_meses_ponto), sides = 1)),
+                .names = "{.col}_mm12"))
+
+# Série histórica do Panorama, mês a mês (Marco, 15/12/2026): interrupções por
+# 100 unidades consumidoras, todas e só as do indicador oficial, com média de 12 meses.
+media_12m <- function(x) as.numeric(stats::filter(x, rep(1 / 12, 12), sides = 1))
+serie_evolucao <- diario |>
+  group_by(ano, mes) |>
+  summarise(N = first(N), total = sum(ci) / N * 100, oficial = sum(ci - ci_exp) / N * 100, .groups = "drop") |>
+  mutate(data = as.Date(sprintf("%d-%02d-01", ano, mes))) |>
+  arrange(data) |>
+  mutate(total_mm12 = media_12m(total), oficial_mm12 = media_12m(oficial))
+
+# Os dois maiores grupos de causa, na mesma unidade. A contagem de ocorrências, usada
+# antes, dava a uma casa o mesmo peso de um bairro e escondia o avanço de Meio ambiente.
+serie_causas <- base |>
+  filter(causa_03 %in% c("MEIO AMBIENTE", "PROPRIAS DO SISTEMA")) |>
+  group_by(ano = NumAno, mes = mes_inicio, causa_03) |>
+  summarise(uc = sum(NumUnidadeConsumidora), .groups = "drop") |>
+  left_join(serie_evolucao |> select(ano, mes, data, N), by = c("ano", "mes")) |>
+  mutate(causa_label = ifelse(causa_03 == "MEIO AMBIENTE", "Meio ambiente", "Próprias do sistema"),
+         por100 = uc / N * 100) |>
+  arrange(data) |>
+  group_by(causa_label) |>
+  mutate(por100_mm12 = media_12m(por100)) |>
+  ungroup()
+
+# Número principal da página (Marco, 15/12/2026, após consulta multiagente em
+# auditoria/20261215_indice/): minutos sem luz por unidade consumidora no mês, com TODAS
+# as interrupções. O "usual da época" é a mediana de 15 valores: o mesmo mês e os dois
+# vizinhos, em 2018-2022 (base fixa, pra piora não virar o novo normal; janela de três
+# meses porque um mês isolado teria só 5 valores).
+tempo_mensal <- diario |>
+  group_by(ano, mes) |>
+  summarise(minutos = sum(chi) / first(N) * 60, .groups = "drop")
+tempo_usual_min <- function(m) {
+  vizinhos <- ((m + (-1:1) - 1) %% 12) + 1
+  median(tempo_mensal$minutos[tempo_mensal$ano <= 2022 & tempo_mensal$mes %in% vizinhos])
+}
+tempo_mes <- list(
+  minutos = tempo_mensal$minutos[tempo_mensal$ano == ano_ref & tempo_mensal$mes == mes_ref],
+  ano_passado = tempo_mensal$minutos[tempo_mensal$ano == ano_ref - 1 & tempo_mensal$mes == mes_ref],
+  usual = tempo_usual_min(mes_ref)
+)
+tempo_mes$vezes <- tempo_mes$minutos / tempo_mes$usual

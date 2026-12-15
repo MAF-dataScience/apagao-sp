@@ -6,10 +6,10 @@ Observatório mensal de interrupções não programadas de energia elétrica na 
 
 ## O que tem aqui
 
-- `site/` — código-fonte do site (Quarto): `index.qmd` (edição do mês), `metodologia.qmd`, `edicoes.qmd`, `R/dados.R` (preparo de dados compartilhado).
-- `scripts/` — pipeline completo em R, numerado pela ordem de execução (`01_` a `09_`), da conversão do dado bruto da ANEEL até os crosswalks geográficos usados no site.
+- `site/` — código-fonte do site (Quarto): `index.qmd` (edição do mês), `panorama.qmd` (tendências desde 2018), `metodologia.qmd`, `edicoes.qmd`, `R/dados.R` (preparo de dados compartilhado).
+- `scripts/` — pipeline completo em R, numerado pela ordem de execução (`00_` a `11_`), da conversão do dado bruto da ANEEL até os crosswalks geográficos usados no site.
 - `bases/DICIONARIO_DADOS.md` — dicionário de colunas e notas de qualidade da base processada.
-- `bases/METODOLOGIA_DEC_FEC.md` — metodologia completa do cálculo de DEC/FEC (Índice Apagão-SP), com validação contra a cartilha da ARSESP.
+- `bases/METODOLOGIA_DEC_FEC.md` — metodologia completa do cálculo de DEC/FEC, com validação contra a cartilha da ARSESP.
 
 Os dados brutos e as bases processadas (arquivos `.rds`/`.csv` de saída dos scripts) não estão neste repositório — veja "Como reproduzir" abaixo.
 
@@ -18,7 +18,7 @@ Os dados brutos e as bases processadas (arquivos `.rds`/`.csv` de saída dos scr
 - **Microdado de interrupções:** ANEEL — [Interrupções de Energia Elétrica nas Redes de Distribuição](https://dadosabertos.aneel.gov.br/dataset/interrupcoes-de-energia-eletrica-nas-redes-de-distribuicao) (dados abertos, atualização mensal declarada).
 - **Geometria da rede** (conjuntos elétricos, alimentadores, pontos de conexão de UC): extrato público da BDGD (Base de Dados Geográfica da Distribuidora) da Enel-SP, disponível no [portal de dados abertos da ANEEL](https://dadosabertos.aneel.gov.br/).
 - **Distritos oficiais de São Paulo:** shapefile do IBGE (malha municipal).
-- **Índice Apagão-SP:** ancorado no DEC, indicador oficial de continuidade definido no [PRODIST Módulo 8](https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf) da ANEEL, validado contra a [cartilha de Continuidade no Fornecimento de Energia Elétrica da ARSESP](https://www.arsesp.sp.gov.br/Documentosgerais/Cartilha%20Tem%C3%A1tica_Continuidade%20Fornecimento.pdf).
+- **Indicador oficial (DEC):** indicador de continuidade definido no [PRODIST Módulo 8](https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf) da ANEEL, validado contra a [cartilha de Continuidade no Fornecimento de Energia Elétrica da ARSESP](https://www.arsesp.sp.gov.br/Documentosgerais/Cartilha%20Tem%C3%A1tica_Continuidade%20Fornecimento.pdf).
 
 ## Como reproduzir
 
