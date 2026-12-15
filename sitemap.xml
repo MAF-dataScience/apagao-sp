@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://maf-datascience.github.io/apagao-sp/edicoes.html</loc>
-    <lastmod>2026-12-14T16:43:32.423Z</lastmod>
-  </url>
-  <url>
-    <loc>https://maf-datascience.github.io/apagao-sp/index.html</loc>
-    <lastmod>2026-12-14T17:09:38.576Z</lastmod>
+    <loc>https://maf-datascience.github.io/apagao-sp/panorama.html</loc>
+    <lastmod>2026-12-15T18:51:38.782Z</lastmod>
   </url>
   <url>
     <loc>https://maf-datascience.github.io/apagao-sp/metodologia.html</loc>
-    <lastmod>2026-09-10T21:26:42.108Z</lastmod>
+    <lastmod>2026-12-15T21:20:18.887Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maf-datascience.github.io/apagao-sp/index.html</loc>
+    <lastmod>2026-12-15T21:20:18.884Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maf-datascience.github.io/apagao-sp/edicoes.html</loc>
+    <lastmod>2026-12-14T16:43:32.423Z</lastmod>
   </url>
 </urlset>

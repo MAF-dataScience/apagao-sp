@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Tendências das interrupções de energia elétrica na cidade de São Paulo desde 2018: indicador oficial e total, dias de grande apagão, clima e série histórica.">
+
+<title>Panorama — Apagão-SP – Apagão-SP</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-36ab07df65d306acf1d2a5f425d9f023.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;3a98e32c29c140e9af32b290ad198d75&quot;}"></script>
+<!-- End Cloudflare Web Analytics -->
+<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Panorama — Apagão-SP">
+<meta property="og:description" content="Tendências das interrupções de energia elétrica na cidade de São Paulo desde 2018: indicador oficial e total, dias de grande apagão, clima e série histórica.">
+<meta property="og:image" content="https://maf-datascience.github.io/apagao-sp/images/maf-icone.png">
+<meta property="og:site_name" content="Apagão-SP">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:width" content="1000">
+<meta name="twitter:title" content="Panorama — Apagão-SP">
+<meta name="twitter:description" content="Tendências das interrupções de energia elétrica na cidade de São Paulo desde 2018: indicador oficial e total, dias de grande apagão, clima e série histórica.">
+<meta name="twitter:image" content="https://maf-datascience.github.io/apagao-sp/images/maf-icone.png">
+<meta name="twitter:image-height" content="1000">
+<meta name="twitter:image-width" content="1000">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Apagão-SP</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Edição do mês</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./panorama.html" aria-current="page"> 
+<span class="menu-text">Panorama</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./edicoes.html"> 
+<span class="menu-text">Edições anteriores</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./metodologia.html"> 
+<span class="menu-text">Metodologia</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:mafdatascience@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="Contato">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Panorama</h1>
+</div>
+
+<div>
+  <div class="description">
+    Tendências das interrupções de energia elétrica na cidade de São Paulo desde 2018: indicador oficial e total, dias de grande apagão, clima e série histórica.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Dados até outubro de 2026, atualizados a cada edição. A notícia do mês está na <a href="./index.html">Edição do mês</a>.</p>
+<section id="três-números-por-ano" class="level2">
+<h2 class="anchored" data-anchor-id="três-números-por-ano">Três números por ano</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ecbc2fbdb4e410b9a1af" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-ecbc2fbdb4e410b9a1af">{"x":{"visdat":{"2903a8957e4":["function () ","plotlyVisDat"]},"cur_data":"2903a8957e4","attrs":{"2903a8957e4":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":{},"type":"bar","name":"Dias comuns","marker":{"color":"#f5b27f"},"hovertemplate":"%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","inherit":true},"2903a8957e4.1":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":{},"type":"bar","name":"Dias extremos","marker":{"color":"#e66101"},"hovertemplate":"%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","inherit":true},"2903a8957e4.2":{"x":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":{},"type":"scatter","mode":"markers","name":"Indicador oficial","marker":{"color":"#3b6ea8","size":11,"symbol":"diamond"},"hovertemplate":"%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":10,"r":10},"barmode":"stack","bargap":0.34999999999999998,"showlegend":true,"legend":{"orientation":"h","x":0,"y":1.1200000000000001},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"type":"category","categoryorder":"array","categoryarray":["2018","2019","2020","2021","2022","2023","2024","2025","2026"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Horas sem luz por unidade consumidora","rangemode":"tozero"},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2018","2019","2020","2021","2022","2023","2024","2025","2026"],"y":[3.5369136341333327,3.644258477144561,4.2013081681721278,4.533875845221087,4.5187572476099085,5.4640455234839225,5.6913069423774658,5.7026922523013903,5.8189661540813464],"type":"bar","name":"Dias comuns","marker":{"color":"#f5b27f","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>","%{x}, dias comuns: %{y:.1f} h<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018","2019","2020","2021","2022","2023","2024","2025","2026"],"y":[0.22381689709927455,1.9885882432985231,0.81998337804194821,0.32060108137754595,2.2120691759675597,1.2607838065126591,11.866753389635958,3.8511752541653639,0.35738736077296374],"type":"bar","name":"Dias extremos","marker":{"color":"#e66101","line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>","%{x}, dias extremos: %{y:.1f} h<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018","2019","2020","2021","2022","2023","2024","2025","2026"],"y":[3.3088655602275412,3.512541643351355,4.3520727765512248,4.169375994871781,4.1676887657741872,4.3180248879988028,4.9169188414139775,4.5505466343851717,4.5656148194592623],"type":"scatter","mode":"markers","name":"Indicador oficial","marker":{"color":"#3b6ea8","size":11,"symbol":"diamond","line":{"color":"rgba(44,160,44,1)"}},"hovertemplate":["%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>","%{x}, indicador oficial: %{y:.1f} h<extra><\/extra>"],"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="legenda-grafico">
+<p>Horas sem energia por unidade consumidora de janeiro a outubro de cada ano, o mesmo período em todos os anos. A barra inteira é o total, com todas as interrupções; a parte escura são os dias extremos pela regra do IEEE<sup>1</sup>. O losango azul é o indicador oficial (DEC sem as interrupções expurgadas pela distribuidora).</p>
+</div>
+</section>
+<section id="a-rede-está-aguentando-o-clima" class="level2">
+<h2 class="anchored" data-anchor-id="a-rede-está-aguentando-o-clima">A rede está aguentando o clima?</h2>
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-rotulo">
+Dias de grande apagão<sup>2</sup>
+</div>
+<div class="kpi-valor">
+7
+</div>
+<div class="kpi-variacao neutra">
+de janeiro a outubro de 2026; média de 10,2 no mesmo período em 2018–2022
+</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-rotulo">
+Tempo forte que vira apagão extremo<sup>3</sup>
+</div>
+<div class="kpi-valor">
+51,1%
+</div>
+<div class="kpi-variacao neutra">
+dos dias de chuva ou vento forte em 2023–2025; eram 30,4% em 2018–2022
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-5e573313361f6e0c9478" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-5e573313361f6e0c9478">{"x":{"visdat":{"2907faa624f":["function () ","plotlyVisDat"]},"cur_data":"2907faa624f","attrs":{"2907faa624f":{"x":{},"y":{},"marker":{"color":{}},"hovertemplate":"%{x}: %{y} dias de grande apagão<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":10,"r":10},"showlegend":false,"bargap":0.34999999999999998,"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"categoryorder":"array","categoryarray":["2018","2019","2020","2021","2022","2023","2024","2025","2026 (até out)"],"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Dias com mais de 50 mil unidades sem luz ao mesmo tempo","rangemode":"tozero"},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2018","2019","2020","2021","2022","2023","2024","2025","2026 (até out)"],"y":[12,12,12,7,21,28,27,34,7],"marker":{"color":["#e66101","#e66101","#e66101","#e66101","#e66101","#e66101","#e66101","#e66101","#f5b27f"],"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>","%{x}: %{y} dias de grande apagão<extra><\/extra>"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="legenda-grafico">
+<p>Dias por ano em que mais de 50 mil unidades consumidoras ficaram sem energia ao mesmo tempo (nota 2). A barra clara é o ano em curso, ainda incompleto. Em 2018 e 2019, a base tem dados de 82 dos 99 conjuntos elétricos da capital. Por isso, a contagem desses dois anos e a média de 2018–2022 podem estar subestimadas.</p>
+</div>
+</section>
+<section id="série-histórica" class="level2">
+<h2 class="anchored" data-anchor-id="série-histórica">Série histórica</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Total</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2026 vs.&nbsp;2025</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Por causa</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-652f93d2d50e360b773b" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-652f93d2d50e360b773b">{"x":{"visdat":{"290a86307":["function () ","plotlyVisDat"],"2902944b9c":["function () ","data"],"29046682d87":["function () ","data"],"29026145562":["function () ","data"],"29054876818":["function () ","data"]},"cur_data":"29054876818","attrs":{"2902944b9c":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Todas as interrupções (mensal)","legendgroup":"t","showlegend":false,"line":{"color":"rgba(230,97,1,0.35)","width":1.5},"hovertemplate":"%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","inherit":true},"29046682d87":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Indicador oficial (mensal)","legendgroup":"o","showlegend":false,"line":{"color":"rgba(59,110,168,0.35)","width":1.5},"hovertemplate":"%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","inherit":true},"29026145562":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Todas as interrupções","legendgroup":"t","line":{"color":"#e66101","width":3.5},"hovertemplate":"12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","inherit":true},"29054876818":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Indicador oficial","legendgroup":"o","line":{"color":"#3b6ea8","width":3.5},"hovertemplate":"12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":10,"r":40},"showlegend":true,"legend":{"orientation":"h","x":0,"y":1.1200000000000001},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false},"yaxis":{"domain":[0,1],"automargin":true,"title":"Interrupções por mês a cada 100 unidades","rangemode":"tozero"},"annotations":[{"x":"2026-10-01","y":44.246164132082988,"text":"<b>44<\/b>","showarrow":false,"xanchor":"left","xshift":8,"font":{"size":14,"color":"#2b2b2b"}},{"x":"2026-10-01","y":29.165373897886134,"text":"<b>29<\/b>","showarrow":false,"xanchor":"left","xshift":8,"font":{"size":14,"color":"#2b2b2b"}}],"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2018-01-01","2018-02-01","2018-03-01","2018-04-01","2018-05-01","2018-06-01","2018-07-01","2018-08-01","2018-09-01","2018-10-01","2018-11-01","2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[39.587137567157612,19.64279643377311,33.947586431685359,17.762324563799243,21.570570027789699,14.025421659065376,19.427509582454725,18.504705518660064,33.818076503520459,27.905127268682534,52.940299337845595,30.382612042576003,47.034931554877737,50.855524066546273,29.350297373597112,21.546512184418802,12.244557079064974,12.43727547966205,15.261397905376928,10.367675935486263,13.722879808818266,13.365446161073031,21.957935055129777,26.170522614534974,29.172321047922363,25.801248790918272,27.229095583408814,12.16417384136898,22.035078554335602,29.222954783185077,17.212040524978693,18.614721497270125,17.753333244964388,25.774818335518042,31.067060254749379,33.570462029572418,35.856737675296898,35.664182131581711,32.215733584535649,16.127943265533681,19.744948229301126,12.322713715929577,19.262312255404243,19.162639727133229,17.866146691339143,25.296665130289441,25.399211006192118,28.366878901491393,56.060189199197517,23.148023013896239,54.973566496475222,21.695559884939559,24.127657572284424,15.517764620232978,17.804245663422112,28.350636294785559,23.628247191772605,27.617758971872146,28.052127000753508,32.758416519128112,41.201333527975166,40.571125857923121,40.026241540198832,20.356594762616858,16.507790682368736,19.228228775299279,22.565036767634435,31.453435205318254,29.922062652581982,43.124969000419533,96.564003626550914,33.262651749076234,62.457634615691404,43.998207311097126,36.718687671009363,21.158626419733427,25.945216021711907,14.041205396418787,28.568643119992608,26.8285327641895,28.348341940317283,83.759093107542498,37.500748206442267,56.713727342820341,68.499944840364094,54.274471828098378,45.882315195643748,29.281034002162553,24.791414926060188,25.895457889027824,28.531585651634238,33.183644640601308,47.107968261410775,47.971874076325783,27.478897083528832,127.08216331671822,55.410731654712031,41.154406383820557,44.021906969789704,24.876816471681707,31.273193251377752,29.127785034832705,29.220575573405632,37.183980048625244,46.778687525452469,37.344826271051041],"type":"scatter","mode":"lines","name":"Todas as interrupções (mensal)","legendgroup":"t","showlegend":false,"line":{"color":"rgba(230,97,1,0.35)","width":1.5},"hovertemplate":["%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, todas as interrupções: %{y:.1f}<extra><\/extra>"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-01-01","2018-02-01","2018-03-01","2018-04-01","2018-05-01","2018-06-01","2018-07-01","2018-08-01","2018-09-01","2018-10-01","2018-11-01","2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[34.568299789387915,19.241630806494207,30.338234561809351,17.753625387388709,15.810013330019657,13.931166859940264,19.295385292134462,17.983363318984267,28.840524507992033,26.08885278280766,31.275617460045378,26.989005277035368,34.752936704185807,28.046899835640897,22.394889473073594,17.188621719145285,11.999906731539065,12.357971383747792,14.680949124120055,10.338635014147396,13.582404814907676,12.999106225582565,17.980235369953558,25.398465010241651,24.984232791354671,22.108676822314958,19.466851335855303,11.954022595203458,21.303695525052905,28.998912129847334,17.050274588431886,18.482175437181311,17.595916597391728,21.698602397549291,26.640780865257906,31.362797691130833,29.00023076296571,28.626874393088563,25.968297290988517,14.764764574812201,19.603765777343245,12.036585982950911,18.678110433122985,17.344868373505467,16.13854252798976,21.4013250089622,18.495366418706748,25.324116765697834,35.605108021409457,20.559996415880757,36.056507662693889,17.084716650357567,19.475771145339309,14.404876607940482,15.168828296388885,17.869261800041908,18.647637169786613,22.529443179273233,14.631514142682182,22.617865465572752,29.501136517067124,26.63832049955278,23.018045041460404,16.05614772691866,15.911715383453263,18.307922072534375,17.155041941727227,24.012986743073046,22.926092623860882,25.009306588850034,24.858311083824727,24.435219102849342,30.531157138775729,29.147432533135387,28.524987785206207,20.058347652420359,19.28400267382364,13.185970342398381,19.737124622301629,16.222244520318235,19.548236998021252,21.226428287035347,19.800499659387924,23.511536387419387,30.710568390195881,24.976949192669096,26.776256277488379,24.710264066538013,19.215489248766961,21.862906514434588,20.795832491264012,26.775523184206872,24.297439769467204,28.816534311301499,22.395828860303173,36.792106435551815,34.488654705725416,31.211199697475816,34.610133632934939,24.48435684804436,27.763980736931494,27.663254190109193,27.542262891896986,32.320520884864514,24.507451512188094,26.204736378607922],"type":"scatter","mode":"lines","name":"Indicador oficial (mensal)","legendgroup":"o","showlegend":false,"line":{"color":"rgba(59,110,168,0.35)","width":1.5},"hovertemplate":["%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, indicador oficial: %{y:.1f}<extra><\/extra>"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[27.459513911417478,28.08016341039415,30.681224046458581,30.298116624951227,30.613465593336191,29.836297847609135,29.703952332658858,29.356776359569039,28.678690560971223,27.004090836412708,25.792450744111918,23.2105870538856,22.859579601548848,21.371028725969236,19.283172453000233,19.106405637151209,18.324544108563725,19.140420898169609,20.539227506796529,20.701781058430008,21.389034855245331,21.724905974924177,22.759020322794591,23.518114089429552,24.134775707349341,24.691810426297224,25.513721538019176,25.92927470477975,26.259588823460142,26.068744629707268,24.660391207435971,24.831247184971431,24.876907037460029,24.886308157991252,24.846462057555538,24.374141286842438,23.94050935950235,25.624130319827401,24.581117060020276,26.477603136015237,26.941571187632395,27.306796966214339,27.573051208239622,27.451545658907779,28.217212039545476,28.697387081248262,28.890811568046818,29.111887900926938,29.477849369063328,28.239611396461466,29.691536633463713,28.445926220440679,28.33434579358045,27.699356886087479,28.008562232343007,28.405294824360695,28.663861400238417,29.188346021972535,30.480613524351483,36.18993657650126,36.231956178996946,38.003314602973298,38.288904724071131,38.013275234972006,38.080111206398392,38.866563318010321,38.434311369770278,38.934611899133458,38.549203362372729,38.418059969684002,41.804236978610916,36.8822990269352,38.836555326413865,39.340081178469937,40.196436554886709,40.960072181939573,41.636939480475334,41.540789389171024,42.52864376355511,42.525555641191907,43.055148297559555,44.618450490984017,41.636182238382624,40.801027978139835,46.665064309297996,45.574296543826996,44.480957756803839,44.325923737982663,43.958905610442585,44.499053804219045,44.768414399702792,44.82583022651707,45.159191510519072,45.13175144918921,44.246164132082988],"type":"scatter","mode":"lines","name":"Todas as interrupções","legendgroup":"t","line":{"color":"#e66101","width":3.5},"hovertemplate":["12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, todas as interrupções: %{y:.1f} por mês<extra><\/extra>"],"marker":{"color":"rgba(44,160,44,1)","line":{"color":"rgba(44,160,44,1)"}},"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[23.509643281169936,23.525029690736432,24.258802109831983,23.596856685770671,23.549773046750385,23.232264163543668,23.10116454052763,22.716628193193095,22.079567501123357,20.80805752669966,19.717245313597573,18.609296806089919,18.476751783857111,17.662693124454517,17.167841206677355,16.92383802857583,16.487621434914011,17.262937167706831,18.649682229881794,18.84712601857445,19.525754387160607,19.860213702367609,20.58517171669817,21.306883841306867,21.803911564714298,22.13857806234855,22.681761193246349,23.223548356174117,23.457776854474844,23.316116042165703,21.90258886325767,22.038241850315263,21.943466261675614,21.822018422558781,21.797245306843188,21.118460769630595,20.615237359177844,21.165643797381492,20.493403965947508,21.334088163589623,21.527417503218402,21.516751283884741,21.714108835967206,21.421668657906032,21.465368110117403,21.674459330267137,21.768469177793058,21.446481488124341,21.220960546447252,20.712296254418725,21.218823261391396,20.132284709621938,20.046570632668697,19.749565985844857,20.074819774561011,20.240337578339211,20.752314656925133,21.108852611431324,21.315507895562725,22.167740973991275,22.319187110430992,22.405022162240044,22.614114831705262,23.07302672701741,23.406543387475882,23.68756732834008,23.260738017495413,23.475911574209945,22.826683055647045,22.545195086827075,22.229955228342519,21.808470942972786,21.731497383353624,21.746448320971968,21.398908042599775,21.253180416956624,21.640840118133095,21.635130666045036,22.358208680381388,22.446434336128256,23.325874224785647,23.72164112240614,24.354149957761649,24.570427391171254,25.677141561848956,25.991982088143082,26.511502963543641,27.16432607649752,27.145500474956382,27.857874765636762,28.341237071942977,28.903439605329059,29.36552274705053,29.383023725610602,29.165373897886134],"type":"scatter","mode":"lines","name":"Indicador oficial","legendgroup":"o","line":{"color":"#3b6ea8","width":3.5},"hovertemplate":["12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, indicador oficial: %{y:.1f} por mês<extra><\/extra>"],"marker":{"color":"rgba(214,39,40,1)","line":{"color":"rgba(214,39,40,1)"}},"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="legenda-grafico">
+<p>Interrupções por mês a cada 100 unidades consumidoras. As linhas fortes são a média dos últimos 12 meses; as claras, o valor de cada mês. Em laranja, todas as interrupções. Em azul, o indicador oficial (FEC), sem as interrupções expurgadas pela distribuidora. Ver <a href="./metodologia.html#o-indicador-oficial-e-o-total">Metodologia</a>.</p>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-09a1cc41e1404512df6c" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-09a1cc41e1404512df6c">{"x":{"visdat":{"2905c24a0a":["function () ","plotlyVisDat"],"2903e866cbd":["function () ","data"],"2902c8145a7":["function () ","data"]},"cur_data":"2902c8145a7","attrs":{"2903e866cbd":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines+markers","x":{},"y":{},"name":"2025","line":{"color":"rgba(230,97,1,0.55)","width":2,"dash":"dot"},"marker":{"color":"rgba(230,97,1,0.55)","size":5},"hovertemplate":"%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","inherit":true},"2902c8145a7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines+markers","x":{},"y":{},"name":"2026","line":{"color":"#e66101","width":2.5},"marker":{"color":"#e66101","size":7},"hovertemplate":"%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":10,"r":40},"showlegend":true,"legend":{"orientation":"h","x":0,"y":1.1200000000000001},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false,"categoryorder":"array","categoryarray":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Interrupções a cada 100 unidades","rangemode":"tozero"},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"type":"scatter","mode":"lines+markers","x":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],"y":[68.499944840364094,54.274471828098378,45.882315195643748,29.281034002162553,24.791414926060188,25.895457889027824,28.531585651634238,33.183644640601308,47.107968261410775,47.971874076325783,27.478897083528832,127.08216331671822],"name":"2025","line":{"color":"rgba(230,97,1,0.55)","width":2,"dash":"dot"},"marker":{"color":"rgba(230,97,1,0.55)","size":5,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2025, todas as interrupções: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"type":"scatter","mode":"lines+markers","x":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro"],"y":[55.410731654712031,41.154406383820557,44.021906969789704,24.876816471681707,31.273193251377752,29.127785034832705,29.220575573405632,37.183980048625244,46.778687525452469,37.344826271051041],"name":"2026","line":{"color":"#e66101","width":2.5},"marker":{"color":"#e66101","size":7,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>","%{x} 2026, todas as interrupções: %{y:.1f}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="legenda-grafico">
+<p>Interrupções a cada 100 unidades consumidoras, com o valor de cada mês, sem média. Linha cheia: 2026. Linha pontilhada: 2025. Conta todas as interrupções, inclusive as que ficam fora do indicador oficial. Comparar o mesmo mês de anos diferentes elimina o efeito da época do ano.</p>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-bb90ecb347d770bf245f" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-bb90ecb347d770bf245f">{"x":{"visdat":{"29074de5acb":["function () ","plotlyVisDat"],"2906f951332":["function () ","data"],"290215a6f17":["function () ","data"],"29033b858ff":["function () ","data"],"290599c689b":["function () ","data"]},"cur_data":"290599c689b","attrs":{"2906f951332":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Meio ambiente (mensal)","legendgroup":"ma","showlegend":false,"line":{"color":"rgba(26,150,80,0.35)","width":1.5},"hovertemplate":"%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","inherit":true},"290215a6f17":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Próprias do sistema (mensal)","legendgroup":"ps","showlegend":false,"line":{"color":"rgba(43,43,43,0.3)","width":1.5},"hovertemplate":"%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","inherit":true},"29033b858ff":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Meio ambiente","legendgroup":"ma","line":{"color":"#1a9850","width":3.5},"hovertemplate":"12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","inherit":true},"290599c689b":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Próprias do sistema","legendgroup":"ps","line":{"color":"#2b2b2b","width":3.5},"hovertemplate":"12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":10,"r":40},"showlegend":true,"legend":{"orientation":"h","x":0,"y":1.1200000000000001},"xaxis":{"domain":[0,1],"automargin":true,"title":"","showgrid":false},"yaxis":{"domain":[0,1],"automargin":true,"title":"Interrupções por mês a cada 100 unidades","rangemode":"tozero"},"annotations":[{"x":"2026-10-01","y":28.004518920578825,"text":"<b>28<\/b>","showarrow":false,"xanchor":"left","xshift":8,"font":{"size":14,"color":"#2b2b2b"}},{"x":"2026-10-01","y":12.421411734390436,"text":"<b>12<\/b>","showarrow":false,"xanchor":"left","xshift":8,"font":{"size":14,"color":"#2b2b2b"}}],"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["2018-01-01","2018-02-01","2018-03-01","2018-04-01","2018-05-01","2018-06-01","2018-07-01","2018-08-01","2018-09-01","2018-10-01","2018-11-01","2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[19.43528498106674,7.5048682252642482,18.784772993748216,4.7963032771168725,10.153973023655137,3.2041656641164198,4.4469951490446,6.0603409457577282,17.389315110482045,15.531674304934171,37.448855178136583,12.915944236808311,28.527274895894372,30.465075381982725,16.365800552387309,10.18074683646412,5.0949914612275613,2.7287197127932363,4.4559672750416652,2.6874691998690032,5.6740332688187261,3.4721836244748965,12.413926500755007,7.2050103618374566,15.62731293852549,14.635134938498616,14.763374231426626,2.0385336214429928,5.1807992992045335,12.545037786269852,4.2934311325274015,5.7080227369667478,6.8222023181698539,13.852868559308101,15.392734057765582,19.077806243333871,20.204824755888982,20.750806772635254,16.071162825482126,6.13341222397605,6.0388509180944192,2.5182979006222532,5.4299201152393994,6.2379032831247105,7.6938639639339241,15.805559823270062,14.588537906774956,15.838160604311813,38.314510576089397,8.4606874325894932,42.132857603196719,13.260497935002084,12.334888477353246,5.096524797721635,7.3576607150664515,19.425742081833519,13.932141029010337,15.157734655660226,20.41095001097802,19.119305319409989,28.873032928391844,31.262988071877857,30.702421006555682,11.336509044003506,7.0522102035601737,7.2747753028879192,10.915380259938958,15.38116710837312,17.858644365321567,30.426538111891432,82.507638601350678,21.114202665918537,50.463227499031959,29.35828913832048,20.456308317423634,7.2805756795426158,13.745447399261829,3.8928780005020163,10.643376500143052,13.132144242164554,15.793493863592174,70.95852732408116,22.694348404823867,45.938897480579563,51.99703724139799,40.410846322959458,29.202283290183722,15.350614141200133,11.750665447656068,14.008791480711041,12.994619132782445,14.904973829808544,35.009397746399543,33.944948666477089,14.539625073459936,114.42106820214811,36.35943956634177,26.138247250496327,25.03568598845472,10.742877605614115,10.94542084148094,14.13562682531925,10.716669656400288,19.354308263833666,32.035494241855908,21.629763531540867],"type":"scatter","mode":"lines","name":"Meio ambiente (mensal)","legendgroup":"ma","showlegend":false,"line":{"color":"rgba(26,150,80,0.35)","width":1.5},"hovertemplate":["%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, meio ambiente: %{y:.1f}<extra><\/extra>"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-01-01","2018-02-01","2018-03-01","2018-04-01","2018-05-01","2018-06-01","2018-07-01","2018-08-01","2018-09-01","2018-10-01","2018-11-01","2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[16.075858544339482,9.2920343023854013,12.239414749860796,10.080434787983988,8.741442805178373,7.7367631707965705,11.599862343244952,8.8624791680712445,13.348741920070681,10.22893637218845,13.238155067608584,14.169375029226936,15.041242038898719,16.598713534938145,9.7376924744199336,9.7064383406819807,5.3121993577479971,7.4525682404014377,8.4762900367228635,5.5853733835934882,6.8310989131941779,8.1118993020132777,8.1917620516254015,10.269470094007717,9.7823857317477341,9.4258403070129422,11.085985577407316,8.932863187641777,11.20094108557902,11.857803689474142,9.373312356755843,10.512061177797403,8.887952598899048,9.6910299147878138,12.79533980025071,12.32978332914624,12.784664217261069,13.331146009536607,12.352381499161107,8.1699066102287361,11.183831293904589,6.7448844802233134,9.7864797772028247,10.350992763105229,8.5150018676700512,7.7864715002025227,8.5165882470643322,10.393533191348773,15.972623967710319,10.685044410865954,11.020418152550814,6.741065225553351,9.7824832361307053,8.2704953389971827,7.4260532319000481,6.7148765241800801,6.5135308623435177,7.1554687101961321,6.225832852513018,8.1503858255298436,8.2992512196935646,7.371541838196995,6.9033208509818671,6.5062325828347003,6.4496885113567259,8.5574292089110457,8.1035909352190671,7.2586655926200381,8.3520018720420612,9.3907107440561823,12.028191436199831,8.5087795618830828,8.6453301273173153,12.02469822224413,10.73263009498274,7.5052973716173295,9.9474595089287625,6.9137990239696414,8.6395862874301432,10.100061199233789,9.5785937732331377,10.872858159547016,11.465729294633721,7.9505118617327089,9.9104132659726361,10.87320665432061,12.703239117163445,10.503202900667546,9.5298071533758293,7.4686167105683712,11.031627238945827,14.259477580078677,8.721729388740556,10.527259508503755,9.6687033596232119,9.7594947066874713,16.524379270285014,12.230503121531388,14.940953051702238,9.846323149463613,13.547732381836763,10.068149886648586,14.57673826860778,13.034411205615962,11.966814140904846,12.892738269778349],"type":"scatter","mode":"lines","name":"Próprias do sistema (mensal)","legendgroup":"ps","showlegend":false,"line":{"color":"rgba(43,43,43,0.3)","width":1.5},"hovertemplate":["%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>","%{x|%m/%Y}, próprias do sistema: %{y:.1f}<extra><\/extra>"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[13.139374424177589,13.897040250413225,15.810390846806431,15.608809810026356,16.057513439971959,15.635931643102994,15.596311147159396,15.597058824325821,15.315986178835091,14.339712692029815,13.334755135324876,11.248511078876412,10.772599922628839,9.6976030928480981,8.3784413892244238,8.244905862477701,7.5663880945592732,7.5735387477240206,8.3915652538470731,8.3780205753042178,8.6297333700623629,8.7254141241749572,9.5904712020777225,9.8387051651619366,10.828104821953305,11.209564140066929,11.719203459578317,11.828185842416275,12.169425725960696,12.240930027534853,11.405368370397554,11.500075785623553,11.544232497803383,11.616870968283722,11.77959524028055,11.712578894364668,11.442608424446162,12.951748909462863,11.927572297792382,14.099380195935264,14.693304005187434,15.217973801792338,15.432826043217284,15.593471093202874,16.692457659761939,17.212314081851641,17.158328651217488,17.643529659901077,17.916958386159259,17.130168582184464,19.030360302125157,18.07782391907174,17.917491511488524,17.47726832200577,17.658789197436292,17.955265826175669,17.618217911720638,17.945426523079902,19.217826811099172,24.392550860296897,24.558792305839273,26.357975186725948,26.199250275596164,25.345407551501829,25.007413104463417,25.565182870771892,25.283358095573067,25.260691115590074,25.073272543406027,24.901176668261911,28.278842435944394,23.294401586233825,25.363126154122245,25.490943632652744,26.411990064705993,27.140821312435996,27.813324517574124,27.647092688273645,28.490085478291061,28.68602236434435,28.833758163314677,30.435083486881958,27.350618598748287,26.671058321134627,32.377905881265342,31.074772741677318,29.885389485638726,29.538173043827975,29.154194999195809,29.087091282014548,29.097660894065228,28.907831771033379,29.278609640535475,29.030784348490176,28.004518920578825],"type":"scatter","mode":"lines","name":"Meio ambiente","legendgroup":"ma","line":{"color":"#1a9850","width":3.5},"hovertemplate":["12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, meio ambiente: %{y:.1f} por mês<extra><\/extra>"],"marker":{"color":"rgba(44,160,44,1)","line":{"color":"rgba(44,160,44,1)"}},"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2018-12-01","2019-01-01","2019-02-01","2019-03-01","2019-04-01","2019-05-01","2019-06-01","2019-07-01","2019-08-01","2019-09-01","2019-10-01","2019-11-01","2019-12-01","2020-01-01","2020-02-01","2020-03-01","2020-04-01","2020-05-01","2020-06-01","2020-07-01","2020-08-01","2020-09-01","2020-10-01","2020-11-01","2020-12-01","2021-01-01","2021-02-01","2021-03-01","2021-04-01","2021-05-01","2021-06-01","2021-07-01","2021-08-01","2021-09-01","2021-10-01","2021-11-01","2021-12-01","2022-01-01","2022-02-01","2022-03-01","2022-04-01","2022-05-01","2022-06-01","2022-07-01","2022-08-01","2022-09-01","2022-10-01","2022-11-01","2022-12-01","2023-01-01","2023-02-01","2023-03-01","2023-04-01","2023-05-01","2023-06-01","2023-07-01","2023-08-01","2023-09-01","2023-10-01","2023-11-01","2023-12-01","2024-01-01","2024-02-01","2024-03-01","2024-04-01","2024-05-01","2024-06-01","2024-07-01","2024-08-01","2024-09-01","2024-10-01","2024-11-01","2024-12-01","2025-01-01","2025-02-01","2025-03-01","2025-04-01","2025-05-01","2025-06-01","2025-07-01","2025-08-01","2025-09-01","2025-10-01","2025-11-01","2025-12-01","2026-01-01","2026-02-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01"],"y":[11.301124855079618,11.214906812959557,11.823796749005616,11.61531989271888,11.584153522110379,11.298383234824515,11.274700323958255,11.014402631748082,10.741310483041602,10.198173565801893,10.021753809953962,9.6012210586220288,9.2762289806870957,8.837990955091179,8.2402515194307444,8.352609278013027,8.2881446819263438,8.7788731592455953,9.1459761133349886,9.2207279733377376,9.6312852895213972,9.802689763330136,9.9342839810613466,10.317915460113454,10.489608229708331,10.739798103501109,11.065240245378082,11.170773238857565,11.107193524073145,11.105767708100274,10.679691107329374,10.714121725699954,10.700699357808938,10.669620130206523,10.510906928991082,10.154344299558884,9.992990121409095,10.258653433946531,10.038144967390647,9.9271480218397894,9.8080779064501726,9.6912989016356814,9.818433139866837,9.6217309277582714,9.3187212411811764,9.1519319907372978,9.0993484249034324,8.9084521420241565,8.7215231948725798,8.0820754658711831,7.8059502514821029,7.4628588096846906,7.4432894227914712,7.1655565290603072,7.1894676848864618,7.2459291601630476,7.2912449158663772,7.4444508333412553,7.630721002829592,8.1142508848034929,8.1441170294995953,8.172956938468241,8.5607199704721708,8.879829074138911,8.9630844732041286,9.2545653896684659,9.1175962075900152,9.1622624869409393,9.3990454541587507,9.5012614459246727,9.6247737305489096,9.5779018854183988,9.5313795770725349,9.6368031719604783,9.540845541300186,9.705062959815244,9.9548884205694286,9.9200840576066867,9.9663188648232452,10.165655610782888,10.512273642519959,10.440868277145579,10.412068389558639,10.262316228307764,10.413064798720661,10.964228632413359,11.07733667134759,11.263812832559157,11.209072853292163,11.543899955663909,11.760527720337258,12.055953639475755,11.953864774937195,12.224288504284219,12.421411734390436],"type":"scatter","mode":"lines","name":"Próprias do sistema","legendgroup":"ps","line":{"color":"#2b2b2b","width":3.5},"hovertemplate":["12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>","12 meses até %{x|%m/%Y}, próprias do sistema: %{y:.1f} por mês<extra><\/extra>"],"marker":{"color":"rgba(214,39,40,1)","line":{"color":"rgba(214,39,40,1)"}},"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="legenda-grafico">
+<p>Interrupções por mês a cada 100 unidades consumidoras, pelos dois maiores grupos de causa da ANEEL, contando todas as interrupções. As linhas fortes são a média dos últimos 12 meses; as claras, o valor de cada mês. “Meio ambiente” inclui vento e árvore ou vegetação, entre outras causas. “Próprias do sistema” inclui falha de equipamento e sobrecarga. Ver <a href="./metodologia.html#causas">Metodologia</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>A série cobre 01/2018 a 10/2026.</p>
+</section>
+<section id="distritos-mais-afetados-nos-últimos-12-meses4" class="level2">
+<h2 class="anchored" data-anchor-id="distritos-mais-afetados-nos-últimos-12-meses4">Distritos mais afetados nos últimos 12 meses<sup>4</sup></h2>
+<p>Interrupções por mês a cada 100 unidades consumidoras do distrito, na média dos últimos 12 meses. Na cidade toda, foram 44.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="mpueqzbpxt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mpueqzbpxt table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#mpueqzbpxt thead, #mpueqzbpxt tbody, #mpueqzbpxt tfoot, #mpueqzbpxt tr, #mpueqzbpxt td, #mpueqzbpxt th {
+  border-style: none;
+}
+
+#mpueqzbpxt p {
+  margin: 0;
+  padding: 0;
+}
+
+#mpueqzbpxt .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#mpueqzbpxt .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#mpueqzbpxt .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#mpueqzbpxt .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#mpueqzbpxt .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#mpueqzbpxt .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#mpueqzbpxt .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#mpueqzbpxt .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#mpueqzbpxt .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#mpueqzbpxt .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#mpueqzbpxt .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#mpueqzbpxt .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#mpueqzbpxt .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#mpueqzbpxt .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#mpueqzbpxt .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mpueqzbpxt .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#mpueqzbpxt .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#mpueqzbpxt .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#mpueqzbpxt .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mpueqzbpxt .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#mpueqzbpxt .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mpueqzbpxt .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#mpueqzbpxt .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mpueqzbpxt .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#mpueqzbpxt .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#mpueqzbpxt .gt_left {
+  text-align: left;
+}
+
+#mpueqzbpxt .gt_center {
+  text-align: center;
+}
+
+#mpueqzbpxt .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#mpueqzbpxt .gt_font_normal {
+  font-weight: normal;
+}
+
+#mpueqzbpxt .gt_font_bold {
+  font-weight: bold;
+}
+
+#mpueqzbpxt .gt_font_italic {
+  font-style: italic;
+}
+
+#mpueqzbpxt .gt_super {
+  font-size: 65%;
+}
+
+#mpueqzbpxt .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#mpueqzbpxt .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#mpueqzbpxt .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#mpueqzbpxt .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#mpueqzbpxt .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#mpueqzbpxt .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#mpueqzbpxt .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#mpueqzbpxt .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#mpueqzbpxt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Distrito" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Distrito</th>
+<th id="Interrupções" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Interrupções por mês a cada 100 unidades</th>
+<th id="Duração-(h)" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Duração (h)<sup>5</sup></th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Distrito" style="background-color: #FFF4E8">Parelheiros</td>
+<td class="gt_row gt_right" headers="Interrupções" style="background-color: #FFF4E8">122</td>
+<td class="gt_row gt_right" headers="Duração (h)" style="background-color: #FFF4E8">2,8</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Distrito" style="background-color: #FFF4E8">Vila Andrade</td>
+<td class="gt_row gt_right gt_striped" headers="Interrupções" style="background-color: #FFF4E8">103</td>
+<td class="gt_row gt_right gt_striped" headers="Duração (h)" style="background-color: #FFF4E8">4,0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Distrito" style="background-color: #FFF4E8">Campo Limpo</td>
+<td class="gt_row gt_right" headers="Interrupções" style="background-color: #FFF4E8">103</td>
+<td class="gt_row gt_right" headers="Duração (h)" style="background-color: #FFF4E8">3,5</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Distrito">Pedreira</td>
+<td class="gt_row gt_right gt_striped" headers="Interrupções">75</td>
+<td class="gt_row gt_right gt_striped" headers="Duração (h)">2,2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Distrito">Vila Sônia</td>
+<td class="gt_row gt_right" headers="Interrupções">69</td>
+<td class="gt_row gt_right" headers="Duração (h)">3,6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Distrito">Jaguara</td>
+<td class="gt_row gt_right gt_striped" headers="Interrupções">67</td>
+<td class="gt_row gt_right gt_striped" headers="Duração (h)">4,2</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Distrito">Perus</td>
+<td class="gt_row gt_right" headers="Interrupções">63</td>
+<td class="gt_row gt_right" headers="Duração (h)">1,9</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Distrito">Jardim Ângela</td>
+<td class="gt_row gt_right gt_striped" headers="Interrupções">63</td>
+<td class="gt_row gt_right gt_striped" headers="Duração (h)">2,9</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Distrito">Iguatemi</td>
+<td class="gt_row gt_right" headers="Interrupções">62</td>
+<td class="gt_row gt_right" headers="Duração (h)">2,3</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Distrito">Raposo Tavares</td>
+<td class="gt_row gt_right gt_striped" headers="Interrupções">60</td>
+<td class="gt_row gt_right gt_striped" headers="Duração (h)">3,4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="notas-rodape">
+<p><sup>1</sup> dia extremo é o dia em que o DEC diário da cidade passou do limite calculado pela regra do IEEE 1366 (método 2,5 beta) com os dias de 2018 a 2022: 5,4 minutos sem luz por unidade consumidora, quando um dia típico tem menos de 1 minuto. O limite fica fixo para que a piora não seja absorvida como “novo normal”. Dias comuns + dias extremos = total.</p>
+<p><sup>2</sup> dia em que, em algum momento, mais de 50 mil unidades consumidoras estavam sem energia ao mesmo tempo, em interrupções de 1 hora ou mais. É o critério que obriga as distribuidoras dos EUA a comunicar o governo federal (formulário OE-417 do Departamento de Energia) e equivale a cerca de 1% das unidades da capital.</p>
+<p><sup>3</sup> tempo forte: chuva acima de 44,0 mm no dia (percentil 95 dos dias com chuva, índice da Organização Meteorológica Mundial) ou rajada acima de 58,7 km/h (percentil 98), na estação do INMET no Mirante de Santana, com base em 2006–2025. A porcentagem é a parcela desses dias que virou dia extremo (nota 1). Ver <a href="./metodologia.html#clima">Metodologia</a>.</p>
+<p><sup>4</sup> o microdado da ANEEL não identifica o distrito de cada interrupção, só o conjunto elétrico e o alimentador. O número por distrito é uma estimativa: cada interrupção é repartida entre os distritos que o alimentador atende, na proporção dos clientes que ele tem em cada um. O total é dividido pelas unidades consumidoras do distrito, para comparar distritos de tamanhos diferentes. Marsilac fica fora da tabela: com cerca de 2 mil unidades, um só evento pesa muito na taxa. Detalhes em <a href="./metodologia.html#geografia">Metodologia</a>.</p>
+<p><sup>5</sup> duração média ponderada por unidade consumidora atingida naquele distrito — mesmo método da “Duração média” da <a href="./index.html">Edição do mês</a>, agora aplicado por distrito (usando a mesma estimativa de repartição da nota 4).</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/maf-datascience\.github\.io\/apagao-sp\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Apagão-SP · uma iniciativa <a href="https://github.com/MAF-dataScience/"><img src="images/logo-small.png" alt="MAF dataScience" style="height:22px;vertical-align:middle;margin:0 2px 2px 4px"></a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Dados: <a href="https://dadosabertos.aneel.gov.br/dataset/interrupcoes-de-energia-eletrica-nas-redes-de-distribuicao">ANEEL</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

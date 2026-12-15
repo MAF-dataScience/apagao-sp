@@ -114,6 +114,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Edição do mês</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./panorama.html"> 
+<span class="menu-text">Panorama</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./edicoes.html"> 
 <span class="menu-text">Edições anteriores</span></a>
   </li>  
@@ -199,7 +203,7 @@ desligamento não planejado do fornecimento de energia, causado por falha, causa
 </dd>
 <dt>Expurgo</dt>
 <dd>
-categoria de interrupção que a regulação exclui do cálculo oficial de continuidade (DEC/FEC) — por exemplo, falha do próprio consumidor, emergência ou racionamento (lista completa em <a href="#índice-apagão-sp">Índice Apagão-SP</a>).
+categoria de interrupção que a regulação exclui do cálculo oficial de continuidade (DEC/FEC) — por exemplo, falha do próprio consumidor, emergência ou racionamento (ver <a href="#o-indicador-oficial-e-o-total">O indicador oficial e o total</a>).
 </dd>
 <dt>DEC</dt>
 <dd>
@@ -209,9 +213,9 @@ Duração Equivalente de Interrupção por Unidade Consumidora — quantas horas
 <dd>
 Frequência Equivalente de Interrupção por Unidade Consumidora — quantas vezes, em média, uma unidade consumidora ficou sem energia.
 </dd>
-<dt>Índice Apagão-SP</dt>
+<dt>Tempo sem luz</dt>
 <dd>
-o DEC normalizado numa base fácil de ler (100 = média histórica do mesmo mês) — ver <a href="#índice-apagão-sp">Índice Apagão-SP</a> abaixo.
+o número principal de cada edição: quantos minutos, em média, cada unidade consumidora ficou sem energia no mês, contando todas as interrupções. Ver <a href="#tempo-sem-luz">Tempo sem luz</a>.
 </dd>
 </dl>
 </section>
@@ -228,13 +232,41 @@ o DEC normalizado numa base fácil de ler (100 = média histórica do mesmo mês
 <li>ocorridas em conjuntos elétricos que ficam, ao menos em mais da metade da sua área, dentro do município de São Paulo.</li>
 </ul>
 <p>A distribuidora responsável por toda a capital paulista é a Enel (antiga Eletropaulo) — não há, dentro deste recorte, uma segunda concessionária para comparação.</p>
-<p>Interrupções com menos de 3 minutos já não existem na fonte bruta da ANEEL, então esse corte é automático em todo o relatório. Já a exclusão de “expurgos” — falha do consumidor, emergências, entre outros (ver <a href="#índice-apagão-sp">Índice Apagão-SP</a>) — só é aplicada no cálculo do índice DEC/FEC; as demais estatísticas desta página (total de interrupções, causas, mapa por distrito) incluem esses casos.</p>
+<p>Interrupções com menos de 3 minutos já não existem na fonte bruta da ANEEL, então esse corte é automático em todo o relatório. Já a exclusão de “expurgos” — falha do consumidor, emergências, entre outros (ver <a href="#o-indicador-oficial-e-o-total">O indicador oficial e o total</a>) — só é aplicada nos indicadores oficiais, DEC e FEC; as demais estatísticas (tempo sem luz, causas, mapa por distrito) incluem esses casos.</p>
+</section>
+<section id="tempo-sem-luz" class="level2">
+<h2 class="anchored" data-anchor-id="tempo-sem-luz">Tempo sem luz</h2>
+<p>O número principal de cada edição é o tempo que, em média, cada unidade consumidora da capital ficou sem energia no mês. Para cada interrupção, multiplica-se a duração pelo número de unidades atingidas; a soma é dividida pelo total de unidades consumidoras da cidade. Entram todas as interrupções internas, não programadas, de 3 minutos ou mais, inclusive as expurgadas do indicador oficial, porque quem ficou sem luz em um dia de emergência também ficou sem luz.</p>
+<p>O <strong>usual para a época</strong> é a mediana de 15 valores: o mesmo mês e os dois meses vizinhos, nos anos de 2018 a 2022. A janela de três meses existe porque um mês isolado teria só cinco valores. A mediana evita que um mês atípico distorça a referência. O período fica fixo para que a piora dos anos seguintes não seja absorvida como “novo normal”. A referência descreve o passado; não é uma meta de qualidade.</p>
+<p>Limites: o número é uma média e não mostra quem ficou mais tempo sem luz. O microdado não registra a religação de parte das unidades antes do fim da interrupção, e por isso a duração pode estar superestimada. O número mede o que a cidade viveu, sem separar o efeito do clima do desempenho da distribuidora.</p>
+</section>
+<section id="dec-e-fec" class="level2">
+<h2 class="anchored" data-anchor-id="dec-e-fec">DEC e FEC</h2>
+<p>O <strong>DEC</strong> é o indicador oficial de continuidade do setor elétrico definido no <a href="https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf">PRODIST Módulo 8</a> da ANEEL, o mesmo que a própria ANEEL/ARSESP publica por concessionária. Em linguagem simples, o DEC indica <strong>quantas horas, em média, cada unidade consumidora de São Paulo capital ficou sem energia naquele mês</strong>, considerando só interrupções internas, não programadas, com mais de 3 minutos de duração e excluindo os “expurgos” que a regulação já exclui do cálculo oficial (falha do próprio consumidor, emergências, entre outros — lista completa no <a href="https://github.com/MAF-dataScience/apagao-sp">repositório do projeto</a>).</p>
+<p>As comparações do DEC, do <strong>FEC</strong> e das causas com a média histórica usam o mesmo mês do calendário: sempre o mês de referência contra outros anos do mesmo mês (ex. julho contra outros julhos), nunca contra um acumulado de vários meses nem contra outros meses do próprio ano, já que o número de interrupções é sazonal. A edição também cita a variação contra o <strong>mesmo mês do ano anterior</strong> (ex. julho de 2026 vs.&nbsp;julho de 2025) ao lado da variação contra a média histórica — são duas leituras complementares, nunca misturadas: uma mostra a tendência de curto prazo, a outra neutraliza um ano atípico isolado.</p>
 </section>
 <section id="índice-apagão-sp" class="level2">
-<h2 class="anchored" data-anchor-id="índice-apagão-sp">Índice Apagão-SP</h2>
-<p>O Índice Apagão-SP se ancora no <strong>DEC</strong>, o indicador oficial de continuidade do setor elétrico definido no <a href="https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf">PRODIST Módulo 8</a> da ANEEL. O indicador é o mesmo que a própria ANEEL/ARSESP publica por concessionária. Em linguagem simples, o DEC indica <strong>quantas horas, em média, cada unidade consumidora de São Paulo capital ficou sem energia naquele mês</strong>, considerando só interrupções internas, não programadas, com mais de 3 minutos de duração e excluindo os “expurgos” que a regulação já exclui do cálculo oficial (falha do próprio consumidor, emergências, entre outros — lista completa no <a href="https://github.com/MAF-dataScience/apagao-sp">repositório do projeto</a>).</p>
-<p>O índice publicado é o DEC normalizado numa base fácil de ler: <strong>100 = a média histórica do mesmo mês do calendário</strong> (a média de todos os outros anos da série para aquele mês — ex. o índice de junho de um ano é sempre comparado à média histórica de outros junhos, nunca a maio ou dezembro). Isso resolve dois problemas de uma vez, sem precisar de média móvel: neutraliza sazonalidade (meses de temporal são estruturalmente piores que meses secos) e evita comparar um ano ainda incompleto contra anos fechados.</p>
-<p>A mesma lógica de “mesmo mês do calendário” vale para a <strong>FEC</strong> e para as comparações de causa que aparecem no texto da edição — sempre o mês de referência contra outros anos do mesmo mês (ex. julho contra outros julhos), nunca contra um acumulado de vários meses nem contra outros meses do próprio ano, já que o número de interrupções é sazonal. A edição também cita a variação contra o <strong>mesmo mês do ano anterior</strong> (ex. julho de 2026 vs.&nbsp;julho de 2025) ao lado da variação contra a média histórica — são duas leituras complementares, nunca misturadas: uma mostra a tendência de curto prazo, a outra neutraliza um ano atípico isolado.</p>
+<h2 class="anchored" data-anchor-id="índice-apagão-sp">Índice Apagão-SP (até setembro de 2026)</h2>
+<p>Até a edição de setembro de 2026, e na primeira versão da edição de outubro, o número principal era o Índice Apagão-SP: o DEC oficial do mês dividido pela média do mesmo mês nos outros anos da série, em base 100. Em dezembro de 2026 ele foi substituído pelo tempo sem luz. O motivo é que o DEC oficial não conta as interrupções expurgadas: em novembro de 2023, o índice marcou 175, ou 75% acima da média, quando o tempo sem luz com todas as interrupções foi 20 vezes o usual. As edições arquivadas mantêm o índice como foi publicado.</p>
+</section>
+<section id="o-indicador-oficial-e-o-total" class="level2">
+<h2 class="anchored" data-anchor-id="o-indicador-oficial-e-o-total">O indicador oficial e o total</h2>
+<p>O DEC e o FEC oficiais da ANEEL não incluem as interrupções que a distribuidora expurga. As regras da ANEEL (PRODIST, Módulo 8) permitem tirar do cálculo nove situações; em São Paulo, quase todo o expurgo vem de duas: a <strong>situação de emergência</strong> (evento que impede a atuação imediata da distribuidora e que tem decreto de emergência ou passa de um limite de consumidor-hora, classificada pela própria distribuidora) e o <strong>dia crítico</strong> (dia em que as ocorrências de um conjunto passam da média mais três desvios-padrão dos 24 meses anteriores). Essas interrupções são informadas à ANEEL e aparecem no microdado com o código do motivo, mas ficam fora do indicador que tem meta.</p>
+<p>O observatório publica três números, calculados com o mesmo microdado e o mesmo filtro (interrupções internas, não programadas, de 3 minutos ou mais):</p>
+<ul>
+<li><strong>Indicador oficial:</strong> DEC sem as interrupções expurgadas.</li>
+<li><strong>Total:</strong> DEC com todas as interrupções, que é o que o consumidor viveu.</li>
+<li><strong>Dias comuns e dias extremos:</strong> o total dividido pela regra do IEEE 1366 (método 2,5 beta), o padrão usado nos EUA. Para cada dia, calcula-se o DEC do dia; o dia que passa de exp(média + 2,5 desvios-padrão) do logaritmo do DEC diário de 2018 a 2022 é dia extremo, e todas as interrupções dele vão para a conta dos dias extremos. O IEEE usa os cinco anos anteriores, numa janela móvel; o observatório fixa a base em 2018–2022 porque os dias extremos ficaram muito mais frequentes e uma janela móvel passaria a tratar essa piora como normal. Dias comuns + dias extremos = total.</li>
+</ul>
+<p>A comparação entre anos usa sempre o mesmo período (janeiro até o mês da edição). A data de cada interrupção é a do início. Em 2018 e 2019 a base cobre 82 dos 99 conjuntos elétricos da capital.</p>
+</section>
+<section id="dias-de-grande-apagão" class="level2">
+<h2 class="anchored" data-anchor-id="dias-de-grande-apagão">Dias de grande apagão</h2>
+<p>Dia em que, em algum momento, mais de 50 mil unidades consumidoras estavam sem energia ao mesmo tempo, considerando interrupções de 1 hora ou mais. É o critério do formulário OE-417 do Departamento de Energia dos EUA, que obriga a distribuidora a comunicar o governo federal. Na capital, 50 mil unidades são cerca de 1% do total. O número de unidades sem luz ao mesmo tempo é reconstruído a partir do início e do fim de cada interrupção. Como o microdado não identifica a unidade consumidora, uma unidade atingida por duas interrupções sobrepostas é contada duas vezes.</p>
+</section>
+<section id="clima" class="level2">
+<h2 class="anchored" data-anchor-id="clima">Clima</h2>
+<p>Os dados de tempo são da estação automática do INMET no Mirante de Santana (A701), a única na capital com série desde 2006. Um dia tem <strong>tempo forte</strong> quando a chuva passa do percentil 95 dos dias com chuva (índice de extremos da Organização Meteorológica Mundial, ETCCDI) ou a rajada máxima passa do percentil 98 da própria estação, com base em 2006–2025. Não há norma internacional para rajada; o percentil local segue a lógica do índice de perda por tempestade de Klawa e Ulbrich (2003). A escala Beaufort, referência da OMM para vento, foi testada e descartada: ela usa o vento médio, que no Mirante nunca passou da força 6 em 20 anos. Uma estação só não capta tempestades localizadas.</p>
 </section>
 <section id="causas" class="level2">
 <h2 class="anchored" data-anchor-id="causas">Causas</h2>
@@ -253,7 +285,8 @@ o DEC normalizado numa base fácil de ler (100 = média histórica do mesmo mês
 <h2 class="anchored" data-anchor-id="geografia">Geografia</h2>
 <p>O microdado da ANEEL não identifica bairro, distrito nem endereço — as únicas referências geográficas de cada interrupção são o <strong>conjunto elétrico</strong> e o <strong>alimentador</strong>. A geometria vem do extrato público da BDGD da Enel-SP; o recorte de quais conjuntos pertencem à cidade de São Paulo segue o critério de interseção de área com o polígono do município (fonte: <a href="https://github.com/ipeaGIT/geobr">geobr</a>/IBGE).</p>
 <p>A construção das estatísticas <strong>por distrito</strong> (os 96 distritos oficiais do município, usados tanto no mapa quanto na tabela “Distritos mais afetados”) foi feita a partir de uma estimativa: como um alimentador frequentemente atende clientes em mais de um distrito ao mesmo tempo, cada interrupção é <strong>repartida entre os distritos que o alimentador atinge, na mesma proporção da base real de clientes daquele alimentador em cada distrito</strong> — nunca atribuída inteira a um distrito só.</p>
-<p><strong>Exemplo:</strong> um alimentador com 700 unidades consumidoras em Vila Mariana e 300 na Saúde reparte qualquer evento seu 70%/30% entre os dois distritos, em vez de jogar o evento inteiro para o distrito onde o alimentador “está mais”. Essa proporção vem de dados reais de posição de cada unidade consumidora do alimentador (base cadastral da BDGD, foto de dez/2022). É por isso que os números do mapa aparecem com casa decimal: são uma estimativa, não uma contagem exata de qual distrito cada evento pertence (o microdado da ANEEL nunca informa isso diretamente).</p>
+<p><strong>Exemplo:</strong> um alimentador com 700 unidades consumidoras em Vila Mariana e 300 na Saúde reparte qualquer evento seu 70%/30% entre os dois distritos, em vez de jogar o evento inteiro para o distrito onde o alimentador “está mais”. Essa proporção vem de dados reais de posição de cada unidade consumidora do alimentador (base cadastral da BDGD, foto de dez/2022). Os números por distrito são, portanto, uma estimativa: o microdado da ANEEL não informa em que distrito cada interrupção aconteceu.</p>
+<p>O mapa e as tabelas mostram a <strong>taxa</strong>: as unidades atingidas no distrito, somadas em todas as interrupções, divididas pelas unidades consumidoras do distrito (cadastro da BDGD, dez/2022) e multiplicadas por 100. A taxa permite comparar distritos de tamanhos diferentes. Cerca de 2% das unidades atingidas ficam fora da conta por distrito, porque o alimentador não aparece no cadastro de 2022. As tabelas só incluem distritos com 10 mil unidades consumidoras ou mais, porque nos menores um só evento pesa muito na taxa. O único que fica de fora é Marsilac, com cerca de 2 mil; ele continua no mapa.</p>
 </section>
 <section id="dados-e-código-abertos" class="level2">
 <h2 class="anchored" data-anchor-id="dados-e-código-abertos">Dados e código abertos</h2>
