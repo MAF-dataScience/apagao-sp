@@ -4,7 +4,7 @@ Registro descritivo da base processada do projeto Apagão-SP. Gerado por inspeç
 
 ## O que é a base
 
-**1.764.910 linhas × 29 colunas** (24/08/2026 — regenerada após dedupe de duplicata exata e depois após correção completa do crosswalk de conjunto 2020-2023, ver "Notas de qualidade" abaixo; passou por 1.738.906 → 1.738.895 → 1.759.211 → 1.764.910). Dado tabular (tibble), sem geometria anexada.
+**1.967.558 linhas × 30 colunas** (16/12/2026, dados até out/2026; ver "Correção de 16/12/2026" em `METODOLOGIA_DEC_FEC.md`). Antes: 1.764.910 × 29 (24/08/2026 — regenerada após dedupe de duplicata exata e depois após correção completa do crosswalk de conjunto 2020-2023, ver "Notas de qualidade" abaixo; passou por 1.738.906 → 1.738.895 → 1.759.211 → 1.764.910). Dado tabular (tibble), sem geometria anexada.
 
 ## Glossário
 
@@ -37,8 +37,7 @@ Relação entre eles: alimentador e subestação descrevem **por onde a energia 
 
 - `causa_01 == "INTERNA"` (exclui causas externas ao sistema de distribuição)
 - `causa_02 == "NAO PROGRAMADA"` (exclui interrupções programadas — mas ver ressalva de `DscTipoInterrupcao` abaixo)
-- `causa_03 != "NAO CLASSIFICADA"`
-- `causa_04` não é "empresas de serviços públicos ou suas contratadas" nem "não identificada"
+- **Desde 16/12/2026, nenhum filtro de causa específica.** "NAO CLASSIFICADA", "NAO IDENTIFICADA" e "EMPRESAS DE SERVICOS PUBLICOS OU SUAS CONTRATADAS" ficam na base com `causa_informada == FALSE` (coluna nova). Usar `filter(causa_informada)` só em análise por causa
 - Conjunto elétrico precisa estar em SP capital (critério de área de interseção >50%, ver `AGENTS.md`)
 
 **Não aplicado ainda:** filtro de duração mínima (3min) e exclusão de "expurgos" regulatórios (`IdeMotivoInterrupcao`/`IdeMotivoExpurgo`) — necessários para o índice DEC/FEC oficial, mas não para o uso descritivo geral da base. Ver `AGENTS.md`, seção "Índice Apagão-SP (DEC/FEC)".

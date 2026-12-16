@@ -70,7 +70,7 @@ ams <- as.integer(names(consumidores))
 serie_check <- data.frame(
   data = as.Date(sprintf("%d-%02d-01", ams %/% 100, ams %% 100)),
   total = por_mes(rep(TRUE, nrow(base))), oficial = por_mes(oficial_lin),
-  meio = por_mes(base$causa_03 == "MEIO AMBIENTE"), proprias = por_mes(base$causa_03 == "PROPRIAS DO SISTEMA")
+  meio = por_mes(base$causa_03 == "MEIO AMBIENTE"), proprias = por_mes(base$causa_informada & base$causa_03 == "PROPRIAS DO SISTEMA")
 )
 for (v in c("total", "oficial", "meio", "proprias")) serie_check[[paste0(v, "_mm12")]] <- media_movel_manual(serie_check[[v]])
 

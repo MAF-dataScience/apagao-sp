@@ -6,6 +6,23 @@ processada. Gerado em 24/08/2026, após a primeira execução real de
 Complementa `bases/DICIONARIO_DADOS.md` (dicionário da base bruta) e
 `AGENTS.md` (seção "Índice Apagão-SP (DEC/FEC)").
 
+## Correção de 16/12/2026 (prevalece sobre o resto deste documento)
+
+A comparação com os indicadores coletivos da ANEEL (DECIND, DECINE, DECINC etc., por conjunto e mês)
+mostrou dois erros, corrigidos em `scripts/02` e `scripts/03`:
+
+1. A base retirava três causas que a ANEEL conta ("não classificada", "não identificada" e "empresas de
+   serviços públicos"). Agora ficam na base, com `causa_informada == FALSE`.
+2. Conjuntos: o alias VARGEM GRANDE → PARELHEIROS estava errado (o conjunto fica fora da capital); faltavam
+   16 conjuntos de código antigo em 2018–2019 e 2 de código novo em 2024–2026. Conjuntos por ano: 98 em
+   2018–2019 e 99 de 2020 em diante.
+
+Depois da correção, a soma anual do DEC total (todas as interrupções) difere no máximo 0,1% da calculada com
+os dados da ANEEL, e o número de consumidores é idêntico em todos os pares conjunto-mês. Maior diferença
+restante no DEC oficial: nov/2024, 3,2 minutos (25,2 contra 22,0), sem causa investigada; o total desse mês
+bate (45,2 contra 44,7). Tabelas e textos abaixo, inclusive a "Decisão 2", são anteriores à correção.
+Detalhe: `auditoria/20261216_comparacao_dec_fec_aneel.md`.
+
 ## Por que DEC/FEC, e não um índice próprio
 
 Decisão de 23/08/2026: usar os indicadores oficiais de continuidade do setor

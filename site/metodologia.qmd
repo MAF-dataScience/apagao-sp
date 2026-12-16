@@ -49,9 +49,10 @@ A ANEEL declara que os microdados são atualizados mensalmente, mas há uma dife
 
 Cada edição considera apenas interrupções:
 
-- classificadas pela ANEEL como causa **interna** e **não programada** (exclui manutenção programada e causas atribuídas a terceiros como concessionárias de outros serviços públicos);
-- com causa classificada (excluídos os registros "não classificada" ou "não identificada");
-- ocorridas em conjuntos elétricos que ficam, ao menos em mais da metade da sua área, dentro do município de São Paulo.
+- classificadas pela ANEEL como de origem **interna** à rede da distribuidora e **não programadas** (exclui manutenção programada);
+- ocorridas nos conjuntos elétricos da cidade de São Paulo (ver [Geografia](#geografia)).
+
+As interrupções sem causa classificada ou identificada e as causadas por empresas de serviços públicos entram em todos os números, menos nos gráficos e textos que comparam causas.
 
 A distribuidora responsável por toda a capital paulista é a Enel (antiga Eletropaulo) — não há, dentro deste recorte, uma segunda concessionária para comparação.
 
@@ -73,7 +74,7 @@ As comparações do DEC, do **FEC** e das causas com a média histórica usam o 
 
 ## Índice Apagão-SP (até setembro de 2026) {#índice-apagão-sp}
 
-Até a edição de setembro de 2026, e na primeira versão da edição de outubro, o número principal era o Índice Apagão-SP: o DEC oficial do mês dividido pela média do mesmo mês nos outros anos da série, em base 100. Em dezembro de 2026 ele foi substituído pelo tempo sem luz. O motivo é que o DEC oficial não conta as interrupções expurgadas: em novembro de 2023, o índice marcou 175, ou 75% acima da média, quando o tempo sem luz com todas as interrupções foi 20 vezes o usual. As edições arquivadas mantêm o índice como foi publicado.
+Até a edição de setembro de 2026, e na primeira versão da edição de outubro, o número principal era o Índice Apagão-SP: o DEC oficial do mês dividido pela média do mesmo mês nos outros anos da série, em base 100. Em dezembro de 2026 ele foi substituído pelo tempo sem luz. O motivo é que o DEC oficial não conta as interrupções expurgadas: em novembro de 2023, o índice marcou 175, ou 75% acima da média, quando o tempo sem luz com todas as interrupções foi 19 vezes o usual. As edições arquivadas mantêm o índice como foi publicado.
 
 ## O indicador oficial e o total
 
@@ -85,7 +86,7 @@ O observatório publica três números, calculados com o mesmo microdado e o mes
 - **Total:** DEC com todas as interrupções, que é o que o consumidor viveu.
 - **Dias comuns e dias extremos:** o total dividido pela regra do IEEE 1366 (método 2,5 beta), o padrão usado nos EUA. Para cada dia, calcula-se o DEC do dia; o dia que passa de exp(média + 2,5 desvios-padrão) do logaritmo do DEC diário de 2018 a 2022 é dia extremo, e todas as interrupções dele vão para a conta dos dias extremos. O IEEE usa os cinco anos anteriores, numa janela móvel; o observatório fixa a base em 2018–2022 porque os dias extremos ficaram muito mais frequentes e uma janela móvel passaria a tratar essa piora como normal. Dias comuns + dias extremos = total.
 
-A comparação entre anos usa sempre o mesmo período (janeiro até o mês da edição). A data de cada interrupção é a do início. Em 2018 e 2019 a base cobre 82 dos 99 conjuntos elétricos da capital.
+A comparação entre anos usa sempre o mesmo período (janeiro até o mês da edição). A data de cada interrupção é a do início.
 
 ## Dias de grande apagão
 
@@ -97,7 +98,7 @@ Os dados de tempo são da estação automática do INMET no Mirante de Santana (
 
 ## Causas
 
-O microdado da ANEEL classifica a causa de cada interrupção em até 4 níveis, do mais genérico ao mais específico (até 25 categorias no nível mais detalhado). A lista oficial completa dessas categorias está no [Anexo II do PRODIST Módulo 8](https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf) ("Lista de Fatos Geradores") — é de lá que vem, por exemplo, "Desligamento para manutenção emergencial", classificada oficialmente sob "Próprias do sistema" junto com subtensão, sobretensão e sobrecarga. A norma não define critérios de quando um evento se qualifica como cada categoria — a classificação fica a critério da distribuidora no momento do registro. Este relatório usa uma seleção do nível mais granular, reagrupada para destacar as causas com peso relevante e simplificar as residuais:
+O microdado da ANEEL classifica a causa de cada interrupção em até 4 níveis, do mais genérico ao mais específico (até 25 categorias no nível mais detalhado). A lista oficial completa dessas categorias está no [Anexo II do PRODIST Módulo 8](https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf) ("Lista de Fatos Geradores") — é de lá que vem, por exemplo, "Desligamento para manutenção emergencial", classificada oficialmente sob "Próprias do sistema" junto com subtensão, sobretensão e sobrecarga. A norma não define critérios de quando um evento se qualifica como cada categoria — a classificação fica a critério da distribuidora no momento do registro. As comparações por causa deixam de fora as interrupções "não classificadas", as de causa "não identificada" e as atribuídas a empresas de serviços públicos. Este relatório usa uma seleção do nível mais granular, reagrupada para destacar as causas com peso relevante e simplificar as residuais:
 
 - **Falha de equipamento** — falha de material ou equipamento da rede.
 - **Sobrecarga** — rede sobrecarregada além da capacidade.
@@ -109,13 +110,22 @@ O microdado da ANEEL classifica a causa de cada interrupção em até 4 níveis,
 
 ## Geografia
 
-O microdado da ANEEL não identifica bairro, distrito nem endereço — as únicas referências geográficas de cada interrupção são o **conjunto elétrico** e o **alimentador**. A geometria vem do extrato público da BDGD da Enel-SP; o recorte de quais conjuntos pertencem à cidade de São Paulo segue o critério de interseção de área com o polígono do município (fonte: [geobr](https://github.com/ipeaGIT/geobr)/IBGE).
+O microdado da ANEEL não identifica bairro, distrito nem endereço — as únicas referências geográficas de cada interrupção são o **conjunto elétrico** e o **alimentador**. A geometria vem do extrato público da BDGD da Enel-SP; o recorte de quais conjuntos pertencem à cidade de São Paulo segue o critério de interseção de área com o polígono do município (fonte: [geobr](https://github.com/ipeaGIT/geobr)/IBGE): entram os que têm mais da metade da área na capital. A exceção é Varginha, incluído para não deixar um vazio na zona sul. A ANEEL trocou o código de alguns conjuntos em 2020 e em 2024. Os que não aparecem no mapa de 2022 foram localizados pelo município das unidades consumidoras no cadastro da BDGD.
 
 A construção das estatísticas **por distrito** (os 96 distritos oficiais do município, usados tanto no mapa quanto na tabela "Distritos mais afetados") foi feita a partir de uma estimativa: como um alimentador frequentemente atende clientes em mais de um distrito ao mesmo tempo, cada interrupção é **repartida entre os distritos que o alimentador atinge, na mesma proporção da base real de clientes daquele alimentador em cada distrito** — nunca atribuída inteira a um distrito só.
 
 **Exemplo:** um alimentador com 700 unidades consumidoras em Vila Mariana e 300 na Saúde reparte qualquer evento seu 70%/30% entre os dois distritos, em vez de jogar o evento inteiro para o distrito onde o alimentador "está mais". Essa proporção vem de dados reais de posição de cada unidade consumidora do alimentador (base cadastral da BDGD, foto de dez/2022). Os números por distrito são, portanto, uma estimativa: o microdado da ANEEL não informa em que distrito cada interrupção aconteceu.
 
 O mapa e as tabelas mostram a **taxa**: as unidades atingidas no distrito, somadas em todas as interrupções, divididas pelas unidades consumidoras do distrito (cadastro da BDGD, dez/2022) e multiplicadas por 100. A taxa permite comparar distritos de tamanhos diferentes. Cerca de 2% das unidades atingidas ficam fora da conta por distrito, porque o alimentador não aparece no cadastro de 2022. As tabelas só incluem distritos com 10 mil unidades consumidoras ou mais, porque nos menores um só evento pesa muito na taxa. O único que fica de fora é Marsilac, com cerca de 2 mil; ele continua no mapa.
+
+## Correção de dezembro de 2026
+
+Em dezembro de 2026, o observatório comparou os seus números com os [indicadores coletivos de continuidade](https://dadosabertos.aneel.gov.br/dataset/indicadores-coletivos-de-continuidade-dec-e-fec) que a ANEEL publica por conjunto elétrico. A comparação mostrou dois erros, corrigidos em toda a série:
+
+- **Causas retiradas a mais.** As interrupções sem causa classificada ou identificada e as causadas por empresas de serviços públicos ficavam fora de todos os números. A ANEEL as conta no DEC e no FEC. Por isso, o FEC do observatório saía de 10% a 21% abaixo do oficial, conforme o ano, e o DEC, de 2% a 7%.
+- **Conjuntos elétricos.** Dezesseis conjuntos da capital em 2018–2019 e dois a partir de 2024 ficavam de fora, porque a ANEEL mudou os códigos. Em 2020–2023, as interrupções de Vargem Grande, que não fica na capital, eram somadas às de Parelheiros.
+
+Depois da correção, a soma anual do tempo sem luz, com todas as interrupções, difere no máximo 0,1% da calculada com os indicadores da ANEEL. O efeito no número principal foi pequeno: em outubro de 2026, de 36 para 37 minutos, ainda 1,2 vez o usual para a época. As edições arquivadas mantêm os números como foram publicados.
 
 ## Dados e código abertos
 

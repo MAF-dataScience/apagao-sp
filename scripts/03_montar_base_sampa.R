@@ -97,8 +97,7 @@ interr18 <- ler_ano_schema_antigo(2018)
 # Anos SEM IdeConjuntoUnidadeConsumidora nativo (2020-2023) — recuperado via
 # crosswalk nome->id construído a partir do shapefile CONJ.
 # Ver scripts/02_crosswalk_conjuntos.R e AGENTS.md, seção "Lacuna de dados"
-# (94,4% de match; 8 conjuntos ficam sem ID e são descartados no filtro geográfico
-# abaixo — a maioria parece mesmo ficar fora do município de SP).
+# (100% de match desde 24/08/2026).
 xwalk <- readRDS(here("bases", "crosswalk_conjuntos_sp.rds"))
 
 recuperar_id_via_crosswalk <- function(ano) {
@@ -233,7 +232,37 @@ apo$sp <- aporc
 apo$sp[apo$NOME == "VARGINHA"] <- TRUE # INdlcusão do conjunto varginha para preencher o buraco que fica na zona sul
 apo2 <- apo |> filter(sp)
 
-interrsp <- interr |> filter(IdeConjuntoUnidadeConsumidora %in% apo2$COD_ID)
+# Conjuntos da capital com código que não existe no shapefile de dez/2022 (achado de
+# 16/12/2026, comparando com os indicadores coletivos da ANEEL). A ANEEL trocou
+# códigos em 2020 e em 2024. Conferido no cadastro da BDGD: 100% das UCs dos
+# alimentadores desses conjuntos que constam no cadastro têm MUN = 3550308.
+# Ver auditoria/20261216_comparacao_dec_fec_aneel.md.
+ids_capital_fora_do_shapefile <- c(
+  # 2018-2019, mesmo nome e outro código a partir de 2020
+  12858, # BRIGADEIRO
+  12864, # CAMBUCI
+  12870, # CANINDÉ
+  12914, # GUMERCINDO
+  12925, # JD. DA GLÓRIA
+  12939, # MIGUEL REALE_RETICULADO
+  12961, # PLANALTO PAULISTA
+  12970, # SACOMÃ
+  12985, # TUCURUVI
+  12994, # VILA MEDEIROS
+  15820, # VARGINHA
+  15825, # MONUMENTO
+  15840, # CLEMENTINO
+  # 2018-2019, extintos em 2020 (alimentadores passaram a outros conjuntos da capital)
+  12910, # GOPOUVA (hoje JAÇANÃ)
+  12938, # MIGUEL REALE (hoje CAMBUCI)
+  12955, # PAULA SOUZA (hoje CANINDÉ e CATUMBI)
+  # 2024 em diante
+  17111, # NOVO BANDEIRANTES (antes BANDEIRANTES, 12839)
+  17112  # CAMBUCI (antes 16574)
+)
+ids_capital <- c(as.numeric(apo2$COD_ID), ids_capital_fora_do_shapefile)
+
+interrsp <- interr |> filter(IdeConjuntoUnidadeConsumidora %in% ids_capital)
 interrsp$NomAgenteRegulado  <- stri_trans_general(toupper(interrsp$NomAgenteRegulado), "Latin-ASCII")
 # todos os de São Paulo tem como nome o agente ELETROPAULO METROPOLITANA ELETRICIDADE DE SAO PAULO S.A.
 interrsp$inicio_ts <- as.numeric(interrsp$DatInicioInterrupcao, tz = "UTC")
@@ -260,10 +289,16 @@ interrsp$causa_03 <- apdsc3
 interrsp$causa_04 <- apdsc4
 
 interrsp <- interrsp |> filter(causa_01 == "INTERNA")
-interrsp <- interrsp |> filter(causa_03 != "NAO CLASSIFICADA")
 interrsp <- interrsp |> filter(causa_02 == "NAO PROGRAMADA")
-interrsp <- interrsp |> filter(causa_04 != "EMPRESAS DE SERVICOS PUBLICOS OU SUAS CONTRATADAS")
-interrsp <- interrsp |> filter(causa_04 != "NAO IDENTIFICADA")
+
+# Até 16/12/2026 estas três causas eram retiradas da base. O DEC/FEC da ANEEL conta
+# todas, e quem ficou sem luz por causa não identificada também ficou sem luz: o FEC
+# saía de 10% a 21% abaixo do oficial. Agora ficam na base, marcadas, e só as análises
+# POR CAUSA filtram causa_informada.
+interrsp$causa_informada <- !(
+  interrsp$causa_03 %in% "NAO CLASSIFICADA" |
+  interrsp$causa_04 %in% c("EMPRESAS DE SERVICOS PUBLICOS OU SUAS CONTRATADAS", "NAO IDENTIFICADA")
+)
 interrsp$prop_atingidas <- interrsp$NumUnidadeConsumidora/interrsp$NumConsumidorConjunto*100
 
 saveRDS(interrsp, here("bases", "interrupcoes-energia-sampa-2018-2026.rds"))

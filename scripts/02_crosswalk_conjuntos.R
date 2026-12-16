@@ -49,16 +49,13 @@ xwalk <- conjuntos %>%
 # (nao ausencia real de conjunto) — ex. "SAO BERNARDO DO CAMP" (faltando o
 # "O" final, provavelmente limite de tamanho de campo do formato antigo).
 #
-# O 8o ("VARGEM GRANDE") pareceu inicialmente um buraco real: o unico
-# candidato por nome no shapefile e' "VARGEM GRANDE PAULIS[TA]" (COD_ID
-# 16592), que E' municipio diferente de verdade (MUN=3556453, confirmado
-# geograficamente — 0% de intersecao com o municipio de SP). Mas Marco
-# perguntou "voce chegou geograficamente [em Vargem Grande]?" — nao tinha
-# chegado, só tinha descartado o candidato errado. Verificado depois via
-# UCBT_tab (BDGD): "VARGEM GRANDE" com MUN=3550308 (SP capital de verdade)
-# existe e esta` classificado sob o conjunto PARELHEIROS (COD_ID 12952) —
-# provavelmente foi absorvido pelo Parelheiros em algum momento entre 2019
-# (ultimo ano com ID proprio, 12988) e o snapshot do shapefile (dez/2022).
+# O 8o e' "VARGEM GRANDE": o shapefile corta o nome em "VARGEM GRANDE PAULIS"
+# (COD_ID 16592). Fica FORA da capital. De 24/08 a 16/12/2026 este alias apontou,
+# por engano, para PARELHEIROS (12952), porque existe um bairro Vargem Grande na
+# capital atendido por aquele conjunto. Corrigido em 16/12/2026: a ANEEL publica
+# os dois conjuntos em separado nos indicadores coletivos, e nenhuma UC dos
+# alimentadores de VARGEM GRANDE tem MUN=3550308 no cadastro da BDGD. Ver
+# auditoria/20261216_comparacao_dec_fec_aneel.md.
 alias_conjuntos <- tibble(
   nome_norm = c(
     "TABOAO DA SERRA", "SAO BERNARDO DO CAMPO", "JUSCELINO KUBITSCHEK",
@@ -73,7 +70,7 @@ alias_conjuntos <- tibble(
     xwalk$cod_id[xwalk$nome_norm == "ALEXANDRE GUSMAO"],
     xwalk$cod_id[xwalk$nome_norm == "MIGUEL REALE RETICUL"],
     xwalk$cod_id[xwalk$nome_norm == "BANDEIRANTES RETICUL"],
-    xwalk$cod_id[xwalk$nome_norm == "PARELHEIROS"]
+    xwalk$cod_id[xwalk$nome_norm == "VARGEM GRANDE PAULIS"]
   )
 )
 stopifnot(!anyNA(alias_conjuntos$cod_id))

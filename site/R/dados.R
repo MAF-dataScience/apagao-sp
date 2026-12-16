@@ -230,7 +230,7 @@ base_mes <- base |> filter(NumAno == ano_ref, mes_inicio == mes_ref)
 #    100% automática) - o código expõe as duas maiores prontas pra uso;
 #    o texto decide quantas citar (uma quando a 2ª for pouco relevante,
 #    duas quando ambas forem substanciais, como em julho/2026).
-base_ff <- base |> filter(total >= 180, IdeMotivoInterrupcao == 0)
+base_ff <- base |> filter(total >= 180, IdeMotivoInterrupcao == 0, causa_informada)
 
 causa_aumento_mes <- base_ff |>
   filter(NumAno %in% c(ano_ref, ano_ref - 1), mes_inicio == mes_ref) |>
@@ -265,6 +265,7 @@ kpi$maior_evento_uc       <- maior_evento_row$NumUnidadeConsumidora
 kpi$maior_evento_conjunto <- titulo_pt(maior_evento_row$DscConjuntoUnidadeConsumidora)
 
 causas_mes <- base_mes |>
+  filter(causa_informada) |>
   mutate(causa_label = mapear_causa_final(causa_03, causa_04)) |>
   count(causa_label, sort = TRUE) |>
   mutate(pct = n / sum(n) * 100)
@@ -356,6 +357,7 @@ eventos_distrito_12m <- montar_eventos_distrito(base_12m)
 ranking_12m <- montar_ranking_distrito(eventos_distrito_12m, n_meses = 12)
 
 causas_12m <- base_12m |>
+  filter(causa_informada) |>
   mutate(causa_label = mapear_causa_final(causa_03, causa_04)) |>
   count(causa_label, sort = TRUE) |>
   mutate(pct = n / sum(n) * 100)
@@ -488,7 +490,7 @@ serie_evolucao <- diario |>
 # Os dois maiores grupos de causa, na mesma unidade. A contagem de ocorrências, usada
 # antes, dava a uma casa o mesmo peso de um bairro e escondia o avanço de Meio ambiente.
 serie_causas <- base |>
-  filter(causa_03 %in% c("MEIO AMBIENTE", "PROPRIAS DO SISTEMA")) |>
+  filter(causa_informada, causa_03 %in% c("MEIO AMBIENTE", "PROPRIAS DO SISTEMA")) |>
   group_by(ano = NumAno, mes = mes_inicio, causa_03) |>
   summarise(uc = sum(NumUnidadeConsumidora), .groups = "drop") |>
   left_join(serie_evolucao |> select(ano, mes, data, N), by = c("ano", "mes")) |>

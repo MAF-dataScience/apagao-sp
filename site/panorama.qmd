@@ -135,7 +135,7 @@ plot_ly(gd, x = ~ano_txt, y = ~dias_grandes, type = "bar", marker = list(color =
 ```
 
 ::: {.legenda-grafico}
-Dias por ano em que mais de 50 mil unidades consumidoras ficaram sem energia ao mesmo tempo (nota 2). A barra clara é o ano em curso, ainda incompleto. Em 2018 e 2019, a base tem dados de 82 dos 99 conjuntos elétricos da capital. Por isso, a contagem desses dois anos e a média de 2018–2022 podem estar subestimadas.
+Dias por ano em que mais de 50 mil unidades consumidoras ficaram sem energia ao mesmo tempo (nota 2). A barra clara é o ano em curso, ainda incompleto.
 :::
 
 ## Série histórica
